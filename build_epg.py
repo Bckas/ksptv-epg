@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-KSP TV Pre-Parsed Mini-EPG Builder v2.1 (GitHub Actions)
-Preserves exact XMLTV channel IDs and original <display-name> lists, and logs
-full IST date/time range (first_show_ist -> last_show_ist) for EVERY source.
+KSP TV Pre-Parsed Mini-EPG Builder v2.2 (GitHub Actions)
+- Built-in time offset (OFFSET_MIN = -150 for -2:30 hr fix; optional per-URL "| -150" in sources.txt)
+- Preserves exact XMLTV channel IDs & original <display-name> lists for v116.0 matching
+- Logs full IST date/time range (first_show_ist -> last_show_ist) for EVERY source
 """
 import calendar
 import datetime
@@ -25,6 +26,12 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 HOURS_PAST = 2
 HOURS_FUTURE = 36
 MAX_SHOWS_PER_CH = 48
+
+# Default EPG Time Shift in minutes:
+#   -150 = shift 2:30 hr BACKWARD (use when currently playing show appears in NEXT)
+#   +150 = shift 2:30 hr FORWARD  (use when currently playing show already ended)
+#      0 = no shift (original XMLTV timestamps)
+OFFSET_MIN = -150
 
 
 def fmt_ist(ts: int) -> str:
@@ -88,7 +95,7 @@ def download_xml_bytes(url: str):
     return raw, final_url
 
 
-def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
+def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int, offset_sec: int):
     id_to_names = {}
     ch_shows = {}
     diag = {"total_progs": 0, "min_seen": 0, "max_seen": 0}
@@ -112,10 +119,13 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
             st = parse_xmltv_ts(elem.attrib.get("start", ""))
             sp = parse_xmltv_ts(elem.attrib.get("stop", ""))
             if st:
+                st += offset_sec
                 if not diag["min_seen"] or st < diag["min_seen"]:
                     diag["min_seen"] = st
                 if st > diag["max_seen"]:
                     diag["max_seen"] = st
+            if sp:
+                sp += offset_sec
             if cid and st and sp and sp > min_ts and st < max_ts and sp > st:
                 title = ""
                 for child in elem:
@@ -152,12 +162,21 @@ def main():
         print(f"Missing {src_file}", file=sys.stderr)
         sys.exit(1)
 
-    urls = []
+    sources = []
     with open(src_file, "r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-            if line and not line.startswith("#"):
-                urls.append(line)
+            if not line or line.startswith("#"):
+                continue
+            if "|" in line:
+                u_part, off_part = line.split("|", 1)
+                try:
+                    off_min = int(off_part.strip())
+                except ValueError:
+                    off_min = OFFSET_MIN
+                sources.append((u_part.strip(), off_min))
+            else:
+                sources.append((line, OFFSET_MIN))
 
     now_ts = int(time.time())
     min_ts = now_ts - HOURS_PAST * 3600
@@ -167,15 +186,15 @@ def main():
     locked_norm_ids = set()
     source_stats = []
 
-    for idx, url in enumerate(urls, start=1):
-        print(f"[{idx}/{len(urls)}] Fetching: {url}")
+    for idx, (url, off_min) in enumerate(sources, start=1):
+        print(f"[{idx}/{len(sources)}] Fetching (offset {off_min:+d}m): {url}")
         try:
             raw, final_url = download_xml_bytes(url)
             dl_kb = round(len(raw) / 1024, 1)
             head_snip = raw[:200].decode("utf-8", errors="ignore").strip().lower()
             if "<tv" not in head_snip and "<?xml" not in head_snip and "<programme" not in head_snip:
                 raise ValueError(f"Not XMLTV (got {dl_kb} KB from {final_url})")
-            parsed, diag = parse_source(raw, min_ts, max_ts)
+            parsed, diag = parse_source(raw, min_ts, max_ts, off_min * 60)
             added = 0
             for cid, entry_obj in parsed.items():
                 lk = lock_key(cid)
@@ -190,6 +209,7 @@ def main():
                 "priority": idx,
                 "url": url,
                 "final_url": final_url,
+                "offset_min": off_min,
                 "xml_kb": dl_kb,
                 "status": "OK",
                 "channels_added": added,
@@ -199,7 +219,13 @@ def main():
             })
         except Exception as e:
             print(f"    -> FAILED: {e}")
-            source_stats.append({"priority": idx, "url": url, "status": f"ERROR: {e}", "channels_added": 0})
+            source_stats.append({
+                "priority": idx,
+                "url": url,
+                "offset_min": off_min,
+                "status": f"ERROR: {e}",
+                "channels_added": 0,
+            })
 
     payload = {"v": 2, "ts": now_ts, "ch": final_channels}
     raw_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -209,6 +235,7 @@ def main():
 
     status = {
         "schema_v": 2,
+        "default_offset_min": OFFSET_MIN,
         "updated_ist": datetime.datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S IST"),
         "channels": len(final_channels),
         "raw_json_kb": round(len(raw_json) / 1024, 1),
@@ -218,7 +245,7 @@ def main():
     with open(status_file, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
-    print(f"DONE v2.1! {len(final_channels)} channels | {status['gzip_kb']} KB gzipped -> {out_gz}")
+    print(f"DONE v2.2! {len(final_channels)} channels | {status['gzip_kb']} KB gzipped -> {out_gz}")
 
 
 if __name__ == "__main__":
