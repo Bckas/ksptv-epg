@@ -1,0 +1,36 @@
+name: Update KSP TV EPG
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  push:
+    paths:
+      - "sources.txt"
+      - "build_epg.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-epg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build Mini-EPG JSON
+        run: python3 build_epg.py
+
+      - name: Commit updated EPG
+        run: |
+          git config user.name "KSP TV EPG Bot"
+          git config user.email "bot@ksptv.local"
+          git add epg_mini.json.gz epg_status.json
+          git diff --staged --quiet || git commit -m "Auto-update KSP TV Mini-EPG"
+          git push
