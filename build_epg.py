@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 KSP TV Pre-Parsed Mini-EPG Builder (GitHub Actions)
-Reads XMLTV URLs from sources.txt in strict priority order, handles XMLTV files
-even when <programme> appears before <channel> (or without <channel> tags),
+Reads XMLTV URLs from sources.txt in strict priority order, supports all XMLTV
+timestamp formats (14-digit, 12-digit, ISO, +0530, +05:30, Z) and namespaces,
 removes overlaps, keeps a 36-hour rolling window, and writes epg_mini.json.gz.
 """
 import calendar
@@ -45,15 +45,27 @@ def base_brand_key(nk: str) -> str:
 
 
 def parse_xmltv_ts(raw: str) -> int:
-    m = re.match(r"^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\s*([+-]\d{4})?", (raw or "").strip())
+    s = (raw or "").strip()
+    if not s:
+        return 0
+    # Match YYYYMMDDHHMM(SS)? or YYYY-MM-DD[T ]HH:MM(:SS)? with optional timezone (+0530, +05:30, Z)
+    m = re.match(
+        r"^(\d{4})-?(\d{2})-?(\d{2})[T\s]?(\d{2}):?(\d{2})(?::?(\d{2}))?(?:\.\d+)?\s*(Z|[+-]\d{2}:?\d{2})?",
+        s,
+        re.I,
+    )
     if not m:
         return 0
-    yr, mo, dy, hr, mn, sc = map(int, m.groups()[:6])
-    tz = m.group(7)
+    yr, mo, dy, hr, mn = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)), int(m.group(5))
+    sc = int(m.group(6)) if m.group(6) else 0
+    tz = (m.group(7) or "").strip().upper()
     base_utc = calendar.timegm((yr, mo, dy, hr, mn, sc, 0, 0, 0))
+    if tz == "Z":
+        return base_utc
     if tz:
-        sign = 1 if tz[0] == "+" else -1
-        off = sign * (int(tz[1:3]) * 3600 + int(tz[3:5]) * 60)
+        tz_clean = tz.replace(":", "")
+        sign = 1 if tz_clean[0] == "+" else -1
+        off = sign * (int(tz_clean[1:3]) * 3600 + int(tz_clean[3:5]) * 60)
         return base_utc - off
     return base_utc - (5 * 3600 + 30 * 60)
 
@@ -83,10 +95,11 @@ def download_xml_bytes(url: str):
 def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
     id_to_keys = {}
     ch_shows = {}
+    diag = {"total_progs": 0, "sample_start": ""}
 
     stream = io.BytesIO(xml_bytes)
     for event, elem in ET.iterparse(stream, events=("end",)):
-        tag = elem.tag.split("}")[-1]
+        tag = elem.tag.split("}")[-1].lower()
         if tag == "channel":
             cid = elem.attrib.get("id", "").strip()
             if cid:
@@ -94,19 +107,28 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
                 k0 = norm_key(cid)
                 if k0:
                     keys.add(k0)
-                for dn in elem.findall("display-name"):
-                    kn = norm_key(dn.text or "")
-                    if kn:
-                        keys.add(kn)
+                for child in elem:
+                    if child.tag.split("}")[-1].lower() == "display-name":
+                        kn = norm_key(child.text or "")
+                        if kn:
+                            keys.add(kn)
             elem.clear()
         elif tag == "programme":
+            diag["total_progs"] += 1
+            raw_start = elem.attrib.get("start", "")
+            if not diag["sample_start"] and raw_start:
+                diag["sample_start"] = raw_start
             cid = elem.attrib.get("channel", "").strip()
             if cid:
-                st = parse_xmltv_ts(elem.attrib.get("start", ""))
+                st = parse_xmltv_ts(raw_start)
                 sp = parse_xmltv_ts(elem.attrib.get("stop", ""))
                 if st and sp and sp > min_ts and st < max_ts and sp > st:
-                    t_el = elem.find("title")
-                    title = (t_el.text or "").strip() if t_el is not None else ""
+                    title = ""
+                    for child in elem:
+                        if child.tag.split("}")[-1].lower() == "title":
+                            title = (child.text or "").strip()
+                            if title:
+                                break
                     if title:
                         ch_shows.setdefault(cid, []).append((st, sp, title[:110]))
             elem.clear()
@@ -129,7 +151,7 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
             for k in keys:
                 if k not in out:
                     out[k] = clean
-    return out
+    return out, diag
 
 
 def main():
@@ -161,10 +183,10 @@ def main():
         try:
             raw, final_url = download_xml_bytes(url)
             dl_kb = round(len(raw) / 1024, 1)
-            head_snip = raw[:120].decode("utf-8", errors="ignore").strip().lower()
+            head_snip = raw[:200].decode("utf-8", errors="ignore").strip().lower()
             if "<tv" not in head_snip and "<?xml" not in head_snip and "<programme" not in head_snip:
                 raise ValueError(f"Not XMLTV (got {dl_kb} KB from {final_url})")
-            parsed = parse_source(raw, min_ts, max_ts)
+            parsed, diag = parse_source(raw, min_ts, max_ts)
             added = 0
             for k, shows in parsed.items():
                 if k in locked_keys:
@@ -172,15 +194,19 @@ def main():
                 final_channels[k] = shows
                 locked_keys.add(k)
                 added += 1
-            print(f"    -> {dl_kb} KB XML | Added {added} unique channel keys")
-            source_stats.append({
+            print(f"    -> {dl_kb} KB XML | progs={diag['total_progs']} | Added {added} keys")
+            entry = {
                 "priority": idx,
                 "url": url,
                 "final_url": final_url,
                 "xml_kb": dl_kb,
                 "status": "OK",
                 "channels_added": added,
-            })
+            }
+            if added == 0:
+                entry["total_progs_seen"] = diag["total_progs"]
+                entry["sample_start"] = diag["sample_start"]
+            source_stats.append(entry)
         except Exception as e:
             print(f"    -> FAILED: {e}")
             source_stats.append({"priority": idx, "url": url, "status": f"ERROR: {e}", "channels_added": 0})
