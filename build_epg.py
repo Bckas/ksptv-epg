@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-KSP TV Pre-Parsed Mini-EPG Builder v2.2 (GitHub Actions)
-- Built-in time offset (OFFSET_MIN = -150 for -2:30 hr fix; optional per-URL "| -150" in sources.txt)
-- Preserves exact XMLTV channel IDs & original <display-name> lists for v116.0 matching
+KSP TV Pre-Parsed Mini-EPG Builder v2.3 (GitHub Actions)
+- Fixes @HD / @SD / @4K channel IDs (e.g. SonyMax.in@HD -> SonyMaxHD.in) so HD/4K and SD never mix up!
+- Keeps HD and SD channels strictly separated in lock_key (never overwrites HD with SD)
+- Default OFFSET_MIN = 0 (exact broadcast time; optional per-URL "| -150" supported in sources.txt)
 - Logs full IST date/time range (first_show_ist -> last_show_ist) for EVERY source
 """
 import calendar
@@ -27,11 +28,8 @@ HOURS_PAST = 2
 HOURS_FUTURE = 36
 MAX_SHOWS_PER_CH = 48
 
-# Default EPG Time Shift in minutes:
-#   -150 = shift 2:30 hr BACKWARD (use when currently playing show appears in NEXT)
-#   +150 = shift 2:30 hr FORWARD  (use when currently playing show already ended)
-#      0 = no shift (original XMLTV timestamps)
-OFFSET_MIN = -150
+# Default EPG Time Shift in minutes (0 = exact original XMLTV broadcast time)
+OFFSET_MIN = 0
 
 
 def fmt_ist(ts: int) -> str:
@@ -40,12 +38,46 @@ def fmt_ist(ts: int) -> str:
     return datetime.datetime.fromtimestamp(ts, IST).strftime("%Y-%m-%d %H:%M IST")
 
 
-def lock_key(name: str) -> str:
-    s = (name or "").strip().lower()
+def normalize_at_quality_id(cid: str) -> str:
+    """Converts 'SonyMax.in@HD' -> 'SonyMaxHD.in' and 'SonyMax.in@SD' -> 'SonyMax.in'."""
+    s = (cid or "").strip()
+    m = re.match(r"^(.+?)\.(in|uk|us|ca|com|net|org|tv|pk|bd|ae)@(hd|fhd|uhd|4k|8k|sd|plus|east|west)$", s, re.I)
+    if m:
+        base, tld, qual = m.group(1), m.group(2), m.group(3).upper()
+        if qual in ("HD", "FHD", "UHD", "4K", "8K"):
+            if not base.lower().endswith(("hd", "4k", "uhd", "fhd")):
+                return f"{base}{qual}.{tld}"
+            return f"{base}.{tld}"
+        if qual == "SD":
+            return f"{base}.{tld}"
+        return f"{base}{qual}.{tld}"
+    # Also handle bare '@HD' / '@SD' without country suffix
+    m2 = re.match(r"^(.+?)@(hd|fhd|uhd|4k|8k|sd)$", s, re.I)
+    if m2:
+        base, qual = m2.group(1), m2.group(2).upper()
+        if qual == "SD":
+            return base
+        return f"{base}{qual}" if not base.lower().endswith(("hd", "4k", "uhd", "fhd")) else base
+    return s
+
+
+def is_hd_channel(cid: str, names: list) -> bool:
+    combined = " ".join([cid] + (names or [])).lower()
+    if re.search(r"@(hd|fhd|uhd|4k|8k)\b", combined):
+        return True
+    cleaned = re.sub(r"\.(in|uk|us|ca|com|net|org|tv|pk|bd|ae)\d*\b", "", combined)
+    return bool(re.search(r"(\b(hd|fhd|uhd|4k|8k|hd\+)\b|[a-z0-9](hd|4k|uhd|fhd)\b)", cleaned))
+
+
+def lock_key(cid: str, names: list) -> str:
+    clean_cid = normalize_at_quality_id(cid)
+    hd_tag = "_hd" if is_hd_channel(cid, names) else "_sd"
+    s = clean_cid.lower()
     s = re.sub(r"^\d+[\.\s\-:]+", "", s)
     s = re.sub(r"\.(in|uk|us|pk|bd|ae|tv)$", "", s)
+    s = re.sub(r"(hd|fhd|uhd|4k|8k|sd)$", "", s)
     s = re.sub(r"[^a-z0-9]", "", s)
-    return s
+    return (s + hd_tag) if s else ""
 
 
 def parse_xmltv_ts(raw: str) -> int:
@@ -137,7 +169,7 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int, offset_sec: int):
                     ch_shows.setdefault(cid, []).append((st, sp, title[:110]))
             elem.clear()
 
-    out = {}
+    out = []
     for cid, shows in ch_shows.items():
         shows.sort(key=lambda x: (x[0], x[1]))
         clean = []
@@ -148,8 +180,20 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int, offset_sec: int):
             if len(clean) >= MAX_SHOWS_PER_CH:
                 break
         if clean:
-            names = id_to_names.get(cid) or [cid]
-            out[cid] = {"n": names[:6], "p": clean}
+            raw_names = id_to_names.get(cid) or []
+            norm_cid = normalize_at_quality_id(cid)
+            names = []
+            for dn in raw_names:
+                dn_clean = normalize_at_quality_id(dn) if "@" in dn else dn
+                if dn_clean and dn_clean not in names:
+                    names.append(dn_clean)
+            if not names:
+                names.append(norm_cid)
+            # If ID was @HD and display-name omitted "HD", ensure an HD alias is included
+            if re.search(r"@(hd|fhd|uhd|4k)\b", cid, re.I):
+                if not any(re.search(r"\b(hd|fhd|uhd|4k)\b", x, re.I) for x in names):
+                    names.insert(0, names[0] + " HD")
+            out.append((norm_cid, lock_key(cid, names), {"n": names[:6], "p": clean}))
     return out, diag
 
 
@@ -183,7 +227,7 @@ def main():
     max_ts = now_ts + HOURS_FUTURE * 3600
 
     final_channels = {}
-    locked_norm_ids = set()
+    locked_keys = set()
     source_stats = []
 
     for idx, (url, off_min) in enumerate(sources, start=1):
@@ -194,15 +238,14 @@ def main():
             head_snip = raw[:200].decode("utf-8", errors="ignore").strip().lower()
             if "<tv" not in head_snip and "<?xml" not in head_snip and "<programme" not in head_snip:
                 raise ValueError(f"Not XMLTV (got {dl_kb} KB from {final_url})")
-            parsed, diag = parse_source(raw, min_ts, max_ts, off_min * 60)
+            parsed_list, diag = parse_source(raw, min_ts, max_ts, off_min * 60)
             added = 0
-            for cid, entry_obj in parsed.items():
-                lk = lock_key(cid)
-                if cid in final_channels or (lk and lk in locked_norm_ids):
+            for norm_cid, lk, entry_obj in parsed_list:
+                if norm_cid in final_channels or (lk and lk in locked_keys):
                     continue
-                final_channels[cid] = entry_obj
+                final_channels[norm_cid] = entry_obj
                 if lk:
-                    locked_norm_ids.add(lk)
+                    locked_keys.add(lk)
                 added += 1
             print(f"    -> {dl_kb} KB XML | progs={diag['total_progs']} | Added {added} channels")
             source_stats.append({
@@ -245,7 +288,7 @@ def main():
     with open(status_file, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
-    print(f"DONE v2.2! {len(final_channels)} channels | {status['gzip_kb']} KB gzipped -> {out_gz}")
+    print(f"DONE v2.3! {len(final_channels)} channels | {status['gzip_kb']} KB gzipped -> {out_gz}")
 
 
 if __name__ == "__main__":
