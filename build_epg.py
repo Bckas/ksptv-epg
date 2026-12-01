@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-KSP TV Pre-Parsed Mini-EPG Builder v2.3 (GitHub Actions)
-- Fixes @HD / @SD / @4K channel IDs (e.g. SonyMax.in@HD -> SonyMaxHD.in) so HD/4K and SD never mix up!
-- Keeps HD and SD channels strictly separated in lock_key (never overwrites HD with SD)
+KSP TV Pre-Parsed Mini-EPG Builder v2.4 (GitHub Actions)
+- Fixes generic <title>Movie</title> by automatically using <sub-title> (real movie name!)
+- Fixes @HD / @SD / @4K channel IDs (e.g. SonyMax.in@HD -> SonyMaxHD.in) so HD/4K and SD never mix up
+- Keeps HD and SD channels strictly separated in lock_key
 - Default OFFSET_MIN = 0 (exact broadcast time; optional per-URL "| -150" supported in sources.txt)
 - Logs full IST date/time range (first_show_ist -> last_show_ist) for EVERY source
 """
@@ -31,6 +32,14 @@ MAX_SHOWS_PER_CH = 48
 # Default EPG Time Shift in minutes (0 = exact original XMLTV broadcast time)
 OFFSET_MIN = 0
 
+GENERIC_TITLES = {
+    "movie", "movies", "film", "films", "hindi movie", "english movie",
+    "feature film", "cinema", "telefilm", "bollywood", "hollywood",
+    "tollywood", "regional movie", "blockbuster", "movie special",
+    "special movie", "afternoon movie", "night movie", "morning movie",
+    "evening movie", "matinee", "show", "programme", "program",
+}
+
 
 def fmt_ist(ts: int) -> str:
     if not ts:
@@ -51,7 +60,6 @@ def normalize_at_quality_id(cid: str) -> str:
         if qual == "SD":
             return f"{base}.{tld}"
         return f"{base}{qual}.{tld}"
-    # Also handle bare '@HD' / '@SD' without country suffix
     m2 = re.match(r"^(.+?)@(hd|fhd|uhd|4k|8k|sd)$", s, re.I)
     if m2:
         base, qual = m2.group(1), m2.group(2).upper()
@@ -127,6 +135,48 @@ def download_xml_bytes(url: str):
     return raw, final_url
 
 
+def extract_best_title(elem) -> str:
+    titles = []
+    sub_titles = []
+    descs = []
+    for child in elem:
+        ctag = child.tag.split("}")[-1].lower()
+        txt = (child.text or "").strip()
+        if not txt:
+            continue
+        if ctag == "title":
+            titles.append(txt)
+        elif ctag in ("sub-title", "subtitle"):
+            sub_titles.append(txt)
+        elif ctag == "desc":
+            descs.append(txt)
+
+    # Prefer a non-generic title first
+    best = ""
+    for t in titles:
+        if t.lower().strip(" .:-") not in GENERIC_TITLES:
+            best = t
+            break
+
+    # If title was generic like "Movie" / "Film", use <sub-title> (real movie name!)
+    if not best and sub_titles:
+        for st in sub_titles:
+            if st.lower().strip(" .:-") not in GENERIC_TITLES:
+                best = st
+                break
+
+    # Fallback: if still generic "Movie" and <desc> starts with a short title before ":" or "-"
+    if not best and descs:
+        d0 = descs[0]
+        m = re.match(r"^([^:\-\.\n]{2,55})\s*[:\-]", d0)
+        if m:
+            best = m.group(1).strip()
+
+    if not best and titles:
+        best = titles[0]
+    return best[:110]
+
+
 def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int, offset_sec: int):
     id_to_names = {}
     ch_shows = {}
@@ -159,14 +209,9 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int, offset_sec: int):
             if sp:
                 sp += offset_sec
             if cid and st and sp and sp > min_ts and st < max_ts and sp > st:
-                title = ""
-                for child in elem:
-                    if child.tag.split("}")[-1].lower() == "title":
-                        title = (child.text or "").strip()
-                        if title:
-                            break
+                title = extract_best_title(elem)
                 if title:
-                    ch_shows.setdefault(cid, []).append((st, sp, title[:110]))
+                    ch_shows.setdefault(cid, []).append((st, sp, title))
             elem.clear()
 
     out = []
@@ -189,7 +234,6 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int, offset_sec: int):
                     names.append(dn_clean)
             if not names:
                 names.append(norm_cid)
-            # If ID was @HD and display-name omitted "HD", ensure an HD alias is included
             if re.search(r"@(hd|fhd|uhd|4k)\b", cid, re.I):
                 if not any(re.search(r"\b(hd|fhd|uhd|4k)\b", x, re.I) for x in names):
                     names.insert(0, names[0] + " HD")
@@ -288,7 +332,7 @@ def main():
     with open(status_file, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
-    print(f"DONE v2.3! {len(final_channels)} channels | {status['gzip_kb']} KB gzipped -> {out_gz}")
+    print(f"DONE v2.4! {len(final_channels)} channels | {status['gzip_kb']} KB gzipped -> {out_gz}")
 
 
 if __name__ == "__main__":
