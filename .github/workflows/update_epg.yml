@@ -2,7 +2,8 @@ name: Update KSP TV EPG
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "45 18 * * *"
+    - cron: "0 */3 * * *"
   push:
     paths:
       - "sources.txt"
