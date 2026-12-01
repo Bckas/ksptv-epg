@@ -1,8 +1,9 @@
 {
-  "updated_ist": "2026-12-01 11:10:44 IST",
-  "channel_keys": 1104,
-  "raw_json_kb": 2053.9,
-  "gzip_kb": 340.1,
+  "schema_v": 2,
+  "updated_ist": "2026-12-01 11:25:00 IST",
+  "channels": 1079,
+  "raw_json_kb": 2061.4,
+  "gzip_kb": 342.1,
   "sources": [
     {
       "priority": 1,
@@ -20,7 +21,7 @@
       "final_url": "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
       "xml_kb": 63414.3,
       "status": "OK",
-      "channels_added": 696
+      "channels_added": 700
     },
     {
       "priority": 3,
@@ -28,7 +29,7 @@
       "final_url": "https://epgshare01.online/epgshare01/epg_ripper_IN2.xml.gz",
       "xml_kb": 44.7,
       "status": "OK",
-      "channels_added": 20
+      "channels_added": 10
     },
     {
       "priority": 4,
@@ -36,7 +37,7 @@
       "final_url": "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
       "xml_kb": 12122.8,
       "status": "OK",
-      "channels_added": 367
+      "channels_added": 369
     }
   ]
 }
