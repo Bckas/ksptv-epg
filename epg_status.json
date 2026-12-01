@@ -1,0 +1,32 @@
+{
+  "updated_ist": "2026-12-01 10:33:35 IST",
+  "channel_keys": 1089,
+  "raw_json_kb": 1845.2,
+  "gzip_kb": 305.6,
+  "sources": [
+    {
+      "priority": 1,
+      "url": "https://avkb.short.gy/epg.xml.gz",
+      "status": "OK",
+      "channels_added": 0
+    },
+    {
+      "priority": 2,
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
+      "status": "OK",
+      "channels_added": 696
+    },
+    {
+      "priority": 3,
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_IN2.xml.gz",
+      "status": "OK",
+      "channels_added": 4
+    },
+    {
+      "priority": 4,
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
+      "status": "OK",
+      "channels_added": 368
+    }
+  ]
+}
