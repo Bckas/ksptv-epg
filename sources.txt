@@ -3,3 +3,4 @@
 https://epg.goveloz.me/airtel.xml.gz
 https://epg.goveloz.me/dishtv.xml.gz
 https://epg.goveloz.me/tataplay.xml.gz
+https://epg.lat/files/in.xml.gz
