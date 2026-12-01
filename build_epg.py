@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 KSP TV Pre-Parsed Mini-EPG Builder (GitHub Actions)
-Reads XMLTV URLs from sources.txt in strict priority order, removes overlaps,
-keeps a clean 36-hour rolling window, and writes compact epg_mini.json.gz.
+Reads XMLTV URLs from sources.txt in strict priority order, handles XMLTV files
+even when <programme> appears before <channel> (or without <channel> tags),
+removes overlaps, keeps a 36-hour rolling window, and writes epg_mini.json.gz.
 """
 import calendar
 import datetime
@@ -54,11 +55,11 @@ def parse_xmltv_ts(raw: str) -> int:
         sign = 1 if tz[0] == "+" else -1
         off = sign * (int(tz[1:3]) * 3600 + int(tz[3:5]) * 60)
         return base_utc - off
-    # Default IST (+0530) if XMLTV omits timezone
     return base_utc - (5 * 3600 + 30 * 60)
 
 
-def download_xml_bytes(url: str) -> bytes:
+def download_xml_bytes(url: str):
+    final_url = url
     if url.startswith("file://"):
         with open(url[7:], "rb") as f:
             raw = f.read()
@@ -66,15 +67,17 @@ def download_xml_bytes(url: str) -> bytes:
         req = urllib.request.Request(
             url,
             headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) KSPTV-EPG/1.0",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
+                "Accept": "*/*",
                 "Accept-Encoding": "identity",
             },
         )
-        with urllib.request.urlopen(req, timeout=45, context=SSL_CTX) as resp:
+        with urllib.request.urlopen(req, timeout=60, context=SSL_CTX) as resp:
+            final_url = resp.geturl() or url
             raw = resp.read()
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
-    return raw
+    return raw, final_url
 
 
 def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
@@ -87,7 +90,7 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
         if tag == "channel":
             cid = elem.attrib.get("id", "").strip()
             if cid:
-                keys = set()
+                keys = id_to_keys.setdefault(cid, set())
                 k0 = norm_key(cid)
                 if k0:
                     keys.add(k0)
@@ -95,12 +98,10 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
                     kn = norm_key(dn.text or "")
                     if kn:
                         keys.add(kn)
-                if keys:
-                    id_to_keys[cid] = keys
             elem.clear()
         elif tag == "programme":
             cid = elem.attrib.get("channel", "").strip()
-            if cid in id_to_keys:
+            if cid:
                 st = parse_xmltv_ts(elem.attrib.get("start", ""))
                 sp = parse_xmltv_ts(elem.attrib.get("stop", ""))
                 if st and sp and sp > min_ts and st < max_ts and sp > st:
@@ -110,7 +111,6 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
                         ch_shows.setdefault(cid, []).append((st, sp, title[:110]))
             elem.clear()
 
-    # Deduplicate & eliminate overlaps per channel ID
     out = {}
     for cid, shows in ch_shows.items():
         shows.sort(key=lambda x: (x[0], x[1]))
@@ -122,7 +122,11 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
             if len(clean) >= MAX_SHOWS_PER_CH:
                 break
         if clean:
-            for k in id_to_keys.get(cid, ()):
+            keys = set(id_to_keys.get(cid, ()))
+            fallback_k = norm_key(cid)
+            if fallback_k:
+                keys.add(fallback_k)
+            for k in keys:
                 if k not in out:
                     out[k] = clean
     return out
@@ -155,23 +159,32 @@ def main():
     for idx, url in enumerate(urls, start=1):
         print(f"[{idx}/{len(urls)}] Fetching: {url}")
         try:
-            raw = download_xml_bytes(url)
+            raw, final_url = download_xml_bytes(url)
+            dl_kb = round(len(raw) / 1024, 1)
+            head_snip = raw[:120].decode("utf-8", errors="ignore").strip().lower()
+            if "<tv" not in head_snip and "<?xml" not in head_snip and "<programme" not in head_snip:
+                raise ValueError(f"Not XMLTV (got {dl_kb} KB from {final_url})")
             parsed = parse_source(raw, min_ts, max_ts)
             added = 0
             for k, shows in parsed.items():
-                # Strict single-source lock: never mix lower-priority shows into an already locked channel
                 if k in locked_keys:
                     continue
                 final_channels[k] = shows
                 locked_keys.add(k)
                 added += 1
-            print(f"    -> Added {added} unique channel keys")
-            source_stats.append({"priority": idx, "url": url, "status": "OK", "channels_added": added})
+            print(f"    -> {dl_kb} KB XML | Added {added} unique channel keys")
+            source_stats.append({
+                "priority": idx,
+                "url": url,
+                "final_url": final_url,
+                "xml_kb": dl_kb,
+                "status": "OK",
+                "channels_added": added,
+            })
         except Exception as e:
             print(f"    -> FAILED: {e}")
             source_stats.append({"priority": idx, "url": url, "status": f"ERROR: {e}", "channels_added": 0})
 
-    # Add base brand aliases (e.g. stargold -> stargoldhd) only where missing
     alias_adds = {}
     for k, shows in final_channels.items():
         bk = base_brand_key(k)
@@ -179,11 +192,7 @@ def main():
             alias_adds[bk] = shows
     final_channels.update(alias_adds)
 
-    payload = {
-        "v": 1,
-        "ts": now_ts,
-        "ch": final_channels,
-    }
+    payload = {"v": 1, "ts": now_ts, "ch": final_channels}
     raw_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     gz_bytes = gzip.compress(raw_json, compresslevel=9)
     with open(out_gz, "wb") as f:
