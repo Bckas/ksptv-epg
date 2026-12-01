@@ -1,44 +1,44 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-01 16:54:20 IST",
+  "updated_ist": "2026-12-01 17:24:31 IST",
   "channels": 1154,
-  "raw_json_kb": 861.7,
-  "gzip_kb": 159.4,
+  "raw_json_kb": 1006.6,
+  "gzip_kb": 186.2,
   "sources": [
     {
       "priority": 1,
-      "url": "https://epg.goveloz.me/tataplay.xml.gz",
-      "final_url": "https://epg.goveloz.me/tataplay.xml.gz",
-      "offset_min": 0,
-      "xml_kb": 10312.5,
-      "status": "OK",
-      "channels_added": 858,
-      "total_progs_seen": 29331,
-      "first_show_ist": "2026-12-01 00:00 IST",
-      "last_show_ist": "2026-12-01 23:59 IST"
-    },
-    {
-      "priority": 2,
       "url": "https://epg.goveloz.me/airtel.xml.gz",
       "final_url": "https://epg.goveloz.me/airtel.xml.gz",
       "offset_min": 0,
       "xml_kb": 14863.8,
       "status": "OK",
-      "channels_added": 205,
+      "channels_added": 689,
       "total_progs_seen": 26007,
       "first_show_ist": "2026-12-01 00:00 IST",
       "last_show_ist": "2026-12-02 06:50 IST"
     },
     {
-      "priority": 3,
+      "priority": 2,
       "url": "https://epg.goveloz.me/dishtv.xml.gz",
       "final_url": "https://epg.goveloz.me/dishtv.xml.gz",
       "offset_min": 0,
       "xml_kb": 36154.1,
       "status": "OK",
-      "channels_added": 91,
+      "channels_added": 152,
       "total_progs_seen": 21439,
+      "first_show_ist": "2026-12-01 00:00 IST",
+      "last_show_ist": "2026-12-01 23:59 IST"
+    },
+    {
+      "priority": 3,
+      "url": "https://epg.goveloz.me/tataplay.xml.gz",
+      "final_url": "https://epg.goveloz.me/tataplay.xml.gz",
+      "offset_min": 0,
+      "xml_kb": 10312.5,
+      "status": "OK",
+      "channels_added": 313,
+      "total_progs_seen": 29331,
       "first_show_ist": "2026-12-01 00:00 IST",
       "last_show_ist": "2026-12-01 23:59 IST"
     }
