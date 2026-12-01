@@ -1,9 +1,9 @@
 {
   "schema_v": 2,
-  "updated_ist": "2026-12-01 13:03:24 IST",
-  "channels": 1753,
-  "raw_json_kb": 2914.3,
-  "gzip_kb": 492.8,
+  "updated_ist": "2026-12-01 13:05:56 IST",
+  "channels": 1161,
+  "raw_json_kb": 1115.6,
+  "gzip_kb": 200.5,
   "sources": [
     {
       "priority": 1,
@@ -18,14 +18,14 @@
     },
     {
       "priority": 2,
-      "url": "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
-      "final_url": "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
-      "xml_kb": 63414.3,
+      "url": "https://epg.goveloz.me/tataplay.xml.gz",
+      "final_url": "https://epg.goveloz.me/tataplay.xml.gz",
+      "xml_kb": 10312.5,
       "status": "OK",
-      "channels_added": 700,
-      "total_progs_seen": 101889,
+      "channels_added": 858,
+      "total_progs_seen": 29331,
       "first_show_ist": "2026-12-01 00:00 IST",
-      "last_show_ist": "2026-12-04 23:59 IST"
+      "last_show_ist": "2026-12-01 23:59 IST"
     },
     {
       "priority": 3,
@@ -33,21 +33,21 @@
       "final_url": "https://epg.goveloz.me/airtel.xml.gz",
       "xml_kb": 14863.8,
       "status": "OK",
-      "channels_added": 689,
+      "channels_added": 211,
       "total_progs_seen": 26007,
       "first_show_ist": "2026-12-01 00:00 IST",
       "last_show_ist": "2026-12-02 06:50 IST"
     },
     {
       "priority": 4,
-      "url": "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
-      "final_url": "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
-      "xml_kb": 12122.8,
+      "url": "https://epg.goveloz.me/dishtv.xml.gz",
+      "final_url": "https://epg.goveloz.me/dishtv.xml.gz",
+      "xml_kb": 36154.1,
       "status": "OK",
-      "channels_added": 364,
-      "total_progs_seen": 21352,
+      "channels_added": 92,
+      "total_progs_seen": 21439,
       "first_show_ist": "2026-12-01 00:00 IST",
-      "last_show_ist": "2026-12-04 23:30 IST"
+      "last_show_ist": "2026-12-01 23:59 IST"
     }
   ]
 }
