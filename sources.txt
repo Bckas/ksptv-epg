@@ -1,6 +1,6 @@
 # KSP TV Fast EPG Sources (Priority Order: Top = Highest Priority)
 # Line 1 = Primary EPG URL (jab chahe Edit karke Commit karein, Action apne aap run hoga)
 https://avkb.short.gy/epg.xml.gz
-https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz
+https://epg.goveloz.me/tataplay.xml.gz
 https://epg.goveloz.me/airtel.xml.gz
-https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz
+https://epg.goveloz.me/dishtv.xml.gz
