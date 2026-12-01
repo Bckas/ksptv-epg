@@ -1,10 +1,10 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-02 00:54:44 IST",
-  "channels": 1130,
-  "raw_json_kb": 468.3,
-  "gzip_kb": 89.6,
+  "updated_ist": "2026-12-02 01:10:00 IST",
+  "channels": 1585,
+  "raw_json_kb": 1376.5,
+  "gzip_kb": 239.5,
   "sources": [
     {
       "priority": 1,
@@ -41,6 +41,18 @@
       "total_progs_seen": 29331,
       "first_show_ist": "2026-12-01 00:00 IST",
       "last_show_ist": "2026-12-01 23:59 IST"
+    },
+    {
+      "priority": 4,
+      "url": "https://epg.lat/files/in.xml.gz",
+      "final_url": "https://epg.lat/files/in.xml.gz",
+      "offset_min": 0,
+      "xml_kb": 55921.9,
+      "status": "OK",
+      "channels_added": 455,
+      "total_progs_seen": 90164,
+      "first_show_ist": "2026-12-01 07:50 IST",
+      "last_show_ist": "2026-12-04 23:59 IST"
     }
   ]
 }
