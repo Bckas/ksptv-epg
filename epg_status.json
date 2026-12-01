@@ -1,8 +1,8 @@
 {
-  "updated_ist": "2026-12-01 10:59:04 IST",
-  "channel_keys": 1089,
-  "raw_json_kb": 1843.9,
-  "gzip_kb": 305.2,
+  "updated_ist": "2026-12-01 11:10:44 IST",
+  "channel_keys": 1104,
+  "raw_json_kb": 2053.9,
+  "gzip_kb": 340.1,
   "sources": [
     {
       "priority": 1,
@@ -10,13 +10,15 @@
       "final_url": "https://mitthu786.github.io/tvepg/epg.xml.gz",
       "xml_kb": 7664.1,
       "status": "OK",
-      "channels_added": 0
+      "channels_added": 0,
+      "total_progs_seen": 18013,
+      "sample_start": "20261130000000 +0530"
     },
     {
       "priority": 2,
       "url": "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
       "final_url": "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
-      "xml_kb": 63032.8,
+      "xml_kb": 63414.3,
       "status": "OK",
       "channels_added": 696
     },
@@ -26,15 +28,15 @@
       "final_url": "https://epgshare01.online/epgshare01/epg_ripper_IN2.xml.gz",
       "xml_kb": 44.7,
       "status": "OK",
-      "channels_added": 4
+      "channels_added": 20
     },
     {
       "priority": 4,
       "url": "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
       "final_url": "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
-      "xml_kb": 11962.7,
+      "xml_kb": 12122.8,
       "status": "OK",
-      "channels_added": 368
+      "channels_added": 367
     }
   ]
 }
