@@ -1,9 +1,9 @@
 {
   "schema_v": 2,
-  "updated_ist": "2026-12-01 11:37:48 IST",
+  "updated_ist": "2026-12-01 11:52:37 IST",
   "channels": 1079,
-  "raw_json_kb": 2061.2,
-  "gzip_kb": 342.1,
+  "raw_json_kb": 2061.5,
+  "gzip_kb": 342.0,
   "sources": [
     {
       "priority": 1,
