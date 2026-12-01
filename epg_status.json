@@ -1,10 +1,10 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-01 17:26:42 IST",
+  "updated_ist": "2026-12-01 17:32:35 IST",
   "channels": 1154,
-  "raw_json_kb": 1005.7,
-  "gzip_kb": 186.0,
+  "raw_json_kb": 981.1,
+  "gzip_kb": 182.1,
   "sources": [
     {
       "priority": 1,
@@ -32,7 +32,7 @@
     },
     {
       "priority": 3,
-      "url": "https://epg.goveloz.me/tataplay.xml.gz",
+      "url": "https://epg.goveloz.me/tataplay.xml.gz#",
       "final_url": "https://epg.goveloz.me/tataplay.xml.gz",
       "offset_min": 0,
       "xml_kb": 10312.5,
