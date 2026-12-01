@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-KSP TV Pre-Parsed Mini-EPG Builder v2 (GitHub Actions)
-Preserves exact XMLTV channel IDs and original <display-name> lists so KSP TV's
-v108 EPG matcher gets 100% identical accuracy to raw XMLTV at <1s load speed!
+KSP TV Pre-Parsed Mini-EPG Builder v2.1 (GitHub Actions)
+Preserves exact XMLTV channel IDs and original <display-name> lists, and logs
+full IST date/time range (first_show_ist -> last_show_ist) for EVERY source.
 """
 import calendar
 import datetime
@@ -21,9 +21,16 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 HOURS_PAST = 2
 HOURS_FUTURE = 36
 MAX_SHOWS_PER_CH = 48
+
+
+def fmt_ist(ts: int) -> str:
+    if not ts:
+        return ""
+    return datetime.datetime.fromtimestamp(ts, IST).strftime("%Y-%m-%d %H:%M IST")
 
 
 def lock_key(name: str) -> str:
@@ -84,7 +91,7 @@ def download_xml_bytes(url: str):
 def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
     id_to_names = {}
     ch_shows = {}
-    diag = {"total_progs": 0, "sample_start": ""}
+    diag = {"total_progs": 0, "min_seen": 0, "max_seen": 0}
 
     stream = io.BytesIO(xml_bytes)
     for event, elem in ET.iterparse(stream, events=("end",)):
@@ -101,22 +108,23 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int):
             elem.clear()
         elif tag == "programme":
             diag["total_progs"] += 1
-            raw_start = elem.attrib.get("start", "")
-            if not diag["sample_start"] and raw_start:
-                diag["sample_start"] = raw_start
             cid = elem.attrib.get("channel", "").strip()
-            if cid:
-                st = parse_xmltv_ts(raw_start)
-                sp = parse_xmltv_ts(elem.attrib.get("stop", ""))
-                if st and sp and sp > min_ts and st < max_ts and sp > st:
-                    title = ""
-                    for child in elem:
-                        if child.tag.split("}")[-1].lower() == "title":
-                            title = (child.text or "").strip()
-                            if title:
-                                break
-                    if title:
-                        ch_shows.setdefault(cid, []).append((st, sp, title[:110]))
+            st = parse_xmltv_ts(elem.attrib.get("start", ""))
+            sp = parse_xmltv_ts(elem.attrib.get("stop", ""))
+            if st:
+                if not diag["min_seen"] or st < diag["min_seen"]:
+                    diag["min_seen"] = st
+                if st > diag["max_seen"]:
+                    diag["max_seen"] = st
+            if cid and st and sp and sp > min_ts and st < max_ts and sp > st:
+                title = ""
+                for child in elem:
+                    if child.tag.split("}")[-1].lower() == "title":
+                        title = (child.text or "").strip()
+                        if title:
+                            break
+                if title:
+                    ch_shows.setdefault(cid, []).append((st, sp, title[:110]))
             elem.clear()
 
     out = {}
@@ -178,18 +186,17 @@ def main():
                     locked_norm_ids.add(lk)
                 added += 1
             print(f"    -> {dl_kb} KB XML | progs={diag['total_progs']} | Added {added} channels")
-            entry = {
+            source_stats.append({
                 "priority": idx,
                 "url": url,
                 "final_url": final_url,
                 "xml_kb": dl_kb,
                 "status": "OK",
                 "channels_added": added,
-            }
-            if added == 0:
-                entry["total_progs_seen"] = diag["total_progs"]
-                entry["sample_start"] = diag["sample_start"]
-            source_stats.append(entry)
+                "total_progs_seen": diag["total_progs"],
+                "first_show_ist": fmt_ist(diag["min_seen"]),
+                "last_show_ist": fmt_ist(diag["max_seen"]),
+            })
         except Exception as e:
             print(f"    -> FAILED: {e}")
             source_stats.append({"priority": idx, "url": url, "status": f"ERROR: {e}", "channels_added": 0})
@@ -200,10 +207,9 @@ def main():
     with open(out_gz, "wb") as f:
         f.write(gz_bytes)
 
-    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
     status = {
         "schema_v": 2,
-        "updated_ist": datetime.datetime.now(ist).strftime("%Y-%m-%d %H:%M:%S IST"),
+        "updated_ist": datetime.datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S IST"),
         "channels": len(final_channels),
         "raw_json_kb": round(len(raw_json) / 1024, 1),
         "gzip_kb": round(len(gz_bytes) / 1024, 1),
@@ -212,7 +218,7 @@ def main():
     with open(status_file, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
-    print(f"DONE v2! {len(final_channels)} channels | {status['gzip_kb']} KB gzipped -> {out_gz}")
+    print(f"DONE v2.1! {len(final_channels)} channels | {status['gzip_kb']} KB gzipped -> {out_gz}")
 
 
 if __name__ == "__main__":
