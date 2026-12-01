@@ -1,10 +1,10 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-01 14:24:33 IST",
+  "updated_ist": "2026-12-01 16:54:20 IST",
   "channels": 1154,
-  "raw_json_kb": 1035.2,
-  "gzip_kb": 187.6,
+  "raw_json_kb": 861.7,
+  "gzip_kb": 159.4,
   "sources": [
     {
       "priority": 1,
