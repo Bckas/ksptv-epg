@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-KSP TV Pre-Parsed Mini-EPG Builder v2.4 (GitHub Actions)
+KSP TV Pre-Parsed Mini-EPG Builder v2.5 (GitHub Actions)
 - Fixes generic <title>Movie</title> by automatically using <sub-title> (real movie name!)
 - Fixes @HD / @SD / @4K channel IDs (e.g. SonyMax.in@HD -> SonyMaxHD.in) so HD/4K and SD never mix up
 - Keeps HD and SD channels strictly separated in lock_key
@@ -19,6 +19,7 @@ import sys
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape as xml_escape
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
@@ -241,6 +242,40 @@ def parse_source(xml_bytes: bytes, min_ts: int, max_ts: int, offset_sec: int):
     return out, diag
 
 
+def fmt_xmltv_ist(epoch_sec):
+    return datetime.datetime.fromtimestamp(epoch_sec, IST).strftime("%Y%m%d%H%M%S +0530")
+
+
+def build_clean_xmltv_gz(final_channels):
+    """Generates lightweight, standards-compliant XMLTV (.xml.gz) for server_20.js & any IPTV player."""
+    parts = [
+        '<?xml version="1.0" encoding="UTF-8"?>\n',
+        '<tv generator-info-name="KSP TV EPG v2.5">\n',
+    ]
+    for cid, entry in final_channels.items():
+        cid_esc = xml_escape(str(cid), {'"': "&quot;"})
+        parts.append(f'  <channel id="{cid_esc}">\n')
+        names = entry.get("n") or [cid]
+        for nm in names:
+            parts.append(f'    <display-name>{xml_escape(str(nm))}</display-name>\n')
+        parts.append('  </channel>\n')
+    for cid, entry in final_channels.items():
+        cid_esc = xml_escape(str(cid), {'"': "&quot;"})
+        for prog in (entry.get("p") or []):
+            if len(prog) < 3:
+                continue
+            st_s = fmt_xmltv_ist(prog[0])
+            sp_s = fmt_xmltv_ist(prog[1])
+            title_esc = xml_escape(str(prog[2]))
+            parts.append(
+                f'  <programme start="{st_s}" stop="{sp_s}" channel="{cid_esc}">'
+                f'<title>{title_esc}</title></programme>\n'
+            )
+    parts.append('</tv>\n')
+    raw_xml = "".join(parts).encode("utf-8")
+    return raw_xml, gzip.compress(raw_xml, compresslevel=9)
+
+
 def main():
     src_file = sys.argv[1] if len(sys.argv) > 1 else "sources.txt"
     out_gz = sys.argv[2] if len(sys.argv) > 2 else "epg_mini.json.gz"
@@ -314,11 +349,16 @@ def main():
                 "channels_added": 0,
             })
 
+    out_xml_gz = os.environ.get("EPG_OUT_XML_GZ", "epg_all.xml.gz")
     payload = {"v": 2, "ts": now_ts, "ch": final_channels}
     raw_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     gz_bytes = gzip.compress(raw_json, compresslevel=9)
     with open(out_gz, "wb") as f:
         f.write(gz_bytes)
+
+    raw_xml, xml_gz_bytes = build_clean_xmltv_gz(final_channels)
+    with open(out_xml_gz, "wb") as f:
+        f.write(xml_gz_bytes)
 
     status = {
         "schema_v": 2,
@@ -327,12 +367,14 @@ def main():
         "channels": len(final_channels),
         "raw_json_kb": round(len(raw_json) / 1024, 1),
         "gzip_kb": round(len(gz_bytes) / 1024, 1),
+        "xmltv_raw_kb": round(len(raw_xml) / 1024, 1),
+        "xmltv_gzip_kb": round(len(xml_gz_bytes) / 1024, 1),
         "sources": source_stats,
     }
     with open(status_file, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
-    print(f"DONE v2.4! {len(final_channels)} channels | {status['gzip_kb']} KB gzipped -> {out_gz}")
+    print(f"DONE v2.5! {len(final_channels)} channels | JSON={status['gzip_kb']} KB -> {out_gz} | XMLTV={status['xmltv_gzip_kb']} KB -> {out_xml_gz}")
 
 
 if __name__ == "__main__":
