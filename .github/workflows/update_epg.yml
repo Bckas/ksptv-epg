@@ -2,8 +2,7 @@ name: Update KSP TV EPG
 
 on:
   schedule:
-    - cron: "47 18 * * *"
-    - cron: "23 */4 * * *"
+    - cron: "0 */3 * * *"
   push:
     paths:
       - "sources.txt"
@@ -25,13 +24,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build Mini-EPG JSON
+      - name: Build Mini-EPG JSON + Clean XMLTV
         run: python3 build_epg.py
 
       - name: Commit updated EPG
         run: |
           git config user.name "KSP TV EPG Bot"
           git config user.email "bot@ksptv.local"
-          git add epg_mini.json.gz epg_status.json
-          git diff --staged --quiet || git commit -m "Auto-update KSP TV Mini-EPG"
+          git add epg_mini.json.gz epg_all.xml.gz epg_status.json
+          git diff --staged --quiet || git commit -m "Auto-update KSP TV Mini-EPG + XMLTV"
           git push
