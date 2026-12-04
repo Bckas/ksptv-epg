@@ -1,5 +1,7 @@
 # KSP TV Fast EPG Sources (Priority Order: Top = Highest Priority)
 # Line 1 = Primary EPG URL (jab chahe Edit karke Commit karein, Action apne aap run hoga)
+https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz
+https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz
 https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz
 https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz
 https://mrxtron.github.io/XtroEPG/epg.xml.gz
@@ -7,6 +9,3 @@ https://epg.goveloz.me/airtel.xml.gz
 https://epg.goveloz.me/dishtv.xml.gz
 https://epg.goveloz.me/tataplay.xml.gz
 https://epg.lat/files/in.xml.gz
-https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/tataplay.xml.gz
-https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/airtel.xml.gz
-https://github.com/Ashpro0minecraft/Veloz-EPG/main/dishtv.xml.gz
