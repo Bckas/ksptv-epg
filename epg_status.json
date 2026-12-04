@@ -1,44 +1,56 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-04 00:15:42 IST",
-  "channels": 700,
-  "raw_json_kb": 1500.5,
-  "gzip_kb": 248.5,
-  "xmltv_raw_kb": 4316.4,
-  "xmltv_gzip_kb": 295.9,
+  "updated_ist": "2026-12-04 06:22:50 IST",
+  "channels": 1331,
+  "raw_json_kb": 2498.3,
+  "gzip_kb": 427.9,
+  "xmltv_raw_kb": 7727.0,
+  "xmltv_gzip_kb": 522.8,
   "sources": [
     {
       "priority": 1,
+      "url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
+      "final_url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
+      "offset_min": 0,
+      "xml_kb": 317294.8,
+      "status": "OK",
+      "channels_added": 852,
+      "total_progs_seen": 298545,
+      "first_show_ist": "2026-12-03 00:00 IST",
+      "last_show_ist": "2026-12-10 23:59 IST"
+    },
+    {
+      "priority": 2,
       "url": "https://epg.goveloz.me/airtel.xml.gz",
       "offset_min": 0,
       "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "channels_added": 0
     },
     {
-      "priority": 2,
+      "priority": 3,
       "url": "https://epg.goveloz.me/dishtv.xml.gz",
       "offset_min": 0,
       "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "channels_added": 0
     },
     {
-      "priority": 3,
+      "priority": 4,
       "url": "https://epg.goveloz.me/tataplay.xml.gz",
       "offset_min": 0,
       "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "channels_added": 0
     },
     {
-      "priority": 4,
+      "priority": 5,
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 55148.8,
+      "xml_kb": 51143.0,
       "status": "OK",
-      "channels_added": 700,
-      "total_progs_seen": 89022,
-      "first_show_ist": "2026-12-03 07:15 IST",
+      "channels_added": 479,
+      "total_progs_seen": 82543,
+      "first_show_ist": "2026-12-03 13:00 IST",
       "last_show_ist": "2026-12-06 23:59 IST"
     }
   ]
