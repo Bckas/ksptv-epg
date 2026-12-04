@@ -1,54 +1,66 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-04 06:55:58 IST",
-  "channels": 1331,
-  "raw_json_kb": 2498.1,
-  "gzip_kb": 427.8,
-  "xmltv_raw_kb": 7725.9,
-  "xmltv_gzip_kb": 522.6,
+  "updated_ist": "2026-12-04 07:11:11 IST",
+  "channels": 2613,
+  "raw_json_kb": 3865.1,
+  "gzip_kb": 668.4,
+  "xmltv_raw_kb": 11916.9,
+  "xmltv_gzip_kb": 820.8,
   "sources": [
     {
       "priority": 1,
+      "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
+      "final_url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
+      "offset_min": 0,
+      "xml_kb": 47850.6,
+      "status": "OK",
+      "channels_added": 1327,
+      "total_progs_seen": 88376,
+      "first_show_ist": "2026-12-03 00:00 IST",
+      "last_show_ist": "2026-12-04 23:59 IST"
+    },
+    {
+      "priority": 2,
       "url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "final_url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "offset_min": 0,
       "xml_kb": 317294.8,
       "status": "OK",
-      "channels_added": 852,
+      "channels_added": 808,
       "total_progs_seen": 298545,
       "first_show_ist": "2026-12-03 00:00 IST",
       "last_show_ist": "2026-12-10 23:59 IST"
     },
     {
-      "priority": 2,
+      "priority": 3,
       "url": "https://epg.goveloz.me/airtel.xml.gz",
       "offset_min": 0,
       "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "channels_added": 0
     },
     {
-      "priority": 3,
+      "priority": 4,
       "url": "https://epg.goveloz.me/dishtv.xml.gz",
       "offset_min": 0,
       "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "channels_added": 0
     },
     {
-      "priority": 4,
+      "priority": 5,
       "url": "https://epg.goveloz.me/tataplay.xml.gz",
       "offset_min": 0,
       "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "channels_added": 0
     },
     {
-      "priority": 5,
+      "priority": 6,
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
       "xml_kb": 51143.0,
       "status": "OK",
-      "channels_added": 479,
+      "channels_added": 478,
       "total_progs_seen": 82543,
       "first_show_ist": "2026-12-03 13:00 IST",
       "last_show_ist": "2026-12-06 23:59 IST"
