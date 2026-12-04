@@ -1,102 +1,105 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-04 12:29:29 IST",
-  "channels": 2886,
-  "raw_json_kb": 4388.8,
-  "gzip_kb": 750.4,
-  "xmltv_raw_kb": 13481.3,
-  "xmltv_gzip_kb": 915.2,
+  "updated_ist": "2026-12-04 12:34:37 IST",
+  "channels": 2887,
+  "raw_json_kb": 4398.8,
+  "gzip_kb": 757.3,
+  "xmltv_raw_kb": 13503.5,
+  "xmltv_gzip_kb": 923.9,
   "sources": [
     {
       "priority": 1,
+      "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
+      "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
+      "offset_min": 0,
+      "xml_kb": 15573.4,
+      "status": "OK",
+      "channels_added": 689,
+      "total_progs_seen": 27459,
+      "first_show_ist": "2026-12-04 00:00 IST",
+      "last_show_ist": "2026-12-05 06:50 IST"
+    },
+    {
+      "priority": 2,
+      "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
+      "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
+      "offset_min": 0,
+      "xml_kb": 36098.3,
+      "status": "OK",
+      "channels_added": 151,
+      "total_progs_seen": 21596,
+      "first_show_ist": "2026-12-04 00:00 IST",
+      "last_show_ist": "2026-12-04 23:59 IST"
+    },
+    {
+      "priority": 3,
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
       "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
       "offset_min": 0,
       "xml_kb": 10355.9,
       "status": "OK",
-      "channels_added": 857,
+      "channels_added": 312,
       "total_progs_seen": 29450,
       "first_show_ist": "2026-12-04 00:00 IST",
       "last_show_ist": "2026-12-04 23:59 IST"
     },
     {
-      "priority": 2,
+      "priority": 4,
       "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "final_url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "offset_min": 0,
       "xml_kb": 47235.6,
       "status": "OK",
-      "channels_added": 1282,
+      "channels_added": 1281,
       "total_progs_seen": 87522,
       "first_show_ist": "2026-12-04 00:00 IST",
       "last_show_ist": "2026-12-05 23:59 IST"
     },
     {
-      "priority": 3,
+      "priority": 5,
       "url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "final_url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "offset_min": 0,
       "xml_kb": 317294.8,
       "status": "OK",
-      "channels_added": 295,
+      "channels_added": 1,
       "total_progs_seen": 298545,
       "first_show_ist": "2026-12-03 00:00 IST",
       "last_show_ist": "2026-12-10 23:59 IST"
     },
     {
-      "priority": 4,
+      "priority": 6,
       "url": "https://epg.goveloz.me/airtel.xml.gz",
       "offset_min": 0,
       "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "channels_added": 0
     },
     {
-      "priority": 5,
+      "priority": 7,
       "url": "https://epg.goveloz.me/dishtv.xml.gz",
       "offset_min": 0,
       "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "channels_added": 0
     },
     {
-      "priority": 6,
+      "priority": 8,
       "url": "https://epg.goveloz.me/tataplay.xml.gz",
       "offset_min": 0,
       "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "channels_added": 0
     },
     {
-      "priority": 7,
+      "priority": 9,
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
       "xml_kb": 62513.2,
       "status": "OK",
-      "channels_added": 452,
+      "channels_added": 453,
       "total_progs_seen": 100775,
       "first_show_ist": "2026-12-04 00:00 IST",
       "last_show_ist": "2026-12-07 23:59 IST"
-    },
-    {
-      "priority": 8,
-      "url": "https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/tataplay.xml.gz",
-      "offset_min": 0,
-      "status": "ERROR: HTTP Error 429: Too Many Requests",
-      "channels_added": 0
-    },
-    {
-      "priority": 9,
-      "url": "https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/airtel.xml.gz",
-      "offset_min": 0,
-      "status": "ERROR: Not XMLTV (got 160.8 KB from https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/airtel.xml.gz)",
-      "channels_added": 0
-    },
-    {
-      "priority": 10,
-      "url": "https://github.com/Ashpro0minecraft/Veloz-EPG/main/dishtv.xml.gz",
-      "offset_min": 0,
-      "status": "ERROR: HTTP Error 404: Not Found",
-      "channels_added": 0
     }
   ]
 }
