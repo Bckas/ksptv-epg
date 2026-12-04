@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-04 10:36:18 IST",
+  "updated_ist": "2026-12-04 12:13:55 IST",
   "channels": 2613,
-  "raw_json_kb": 4649.6,
-  "gzip_kb": 778.2,
-  "xmltv_raw_kb": 14368.2,
-  "xmltv_gzip_kb": 953.3,
+  "raw_json_kb": 4632.3,
+  "gzip_kb": 777.4,
+  "xmltv_raw_kb": 14306.9,
+  "xmltv_gzip_kb": 952.9,
   "sources": [
     {
       "priority": 1,
@@ -65,12 +65,33 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 48379.6,
+      "xml_kb": 62513.2,
       "status": "OK",
       "channels_added": 478,
-      "total_progs_seen": 78085,
-      "first_show_ist": "2026-12-03 18:00 IST",
-      "last_show_ist": "2026-12-06 23:59 IST"
+      "total_progs_seen": 100775,
+      "first_show_ist": "2026-12-04 00:00 IST",
+      "last_show_ist": "2026-12-07 23:59 IST"
+    },
+    {
+      "priority": 8,
+      "url": "https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/tataplay.xml.gz",
+      "offset_min": 0,
+      "status": "ERROR: Not XMLTV (got 160.9 KB from https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/tataplay.xml.gz)",
+      "channels_added": 0
+    },
+    {
+      "priority": 9,
+      "url": "https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/airtel.xml.gz",
+      "offset_min": 0,
+      "status": "ERROR: Not XMLTV (got 160.8 KB from https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/airtel.xml.gz)",
+      "channels_added": 0
+    },
+    {
+      "priority": 10,
+      "url": "https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/dishtv.xml.gz",
+      "offset_min": 0,
+      "status": "ERROR: Not XMLTV (got 161.0 KB from https://github.com/Ashpro0minecraft/Veloz-EPG/blob/main/dishtv.xml.gz)",
+      "channels_added": 0
     }
   ]
 }
