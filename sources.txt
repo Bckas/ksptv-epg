@@ -1,5 +1,6 @@
 # KSP TV Fast EPG Sources (Priority Order: Top = Highest Priority)
 # Line 1 = Primary EPG URL (jab chahe Edit karke Commit karein, Action apne aap run hoga)
+https://www.tvwish.com/xmltv.php
 https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz
 https://mrxtron.github.io/XtroEPG/epg.xml.gz
 https://epg.goveloz.me/airtel.xml.gz
