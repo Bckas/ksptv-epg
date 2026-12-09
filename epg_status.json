@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-10 00:16:00 IST",
+  "updated_ist": "2026-12-10 01:19:21 IST",
   "channels": 2885,
-  "raw_json_kb": 3230.9,
-  "gzip_kb": 552.3,
-  "xmltv_raw_kb": 9807.2,
-  "xmltv_gzip_kb": 675.6,
+  "raw_json_kb": 3109.0,
+  "gzip_kb": 532.2,
+  "xmltv_raw_kb": 9424.7,
+  "xmltv_gzip_kb": 649.6,
   "sources": [
     {
       "priority": 1,
@@ -27,7 +27,7 @@
       "offset_min": 0,
       "xml_kb": 35197.5,
       "status": "OK",
-      "channels_added": 146,
+      "channels_added": 145,
       "total_progs_seen": 21748,
       "first_show_ist": "2026-12-09 00:00 IST",
       "last_show_ist": "2026-12-09 23:59 IST"
@@ -39,7 +39,7 @@
       "offset_min": 0,
       "xml_kb": 10481.5,
       "status": "OK",
-      "channels_added": 313,
+      "channels_added": 314,
       "total_progs_seen": 29820,
       "first_show_ist": "2026-12-09 00:00 IST",
       "last_show_ist": "2026-12-09 23:59 IST"
