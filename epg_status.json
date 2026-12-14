@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-14 13:30:58 IST",
+  "updated_ist": "2026-12-14 14:48:16 IST",
   "channels": 2883,
-  "raw_json_kb": 4307.7,
-  "gzip_kb": 735.5,
-  "xmltv_raw_kb": 13225.7,
-  "xmltv_gzip_kb": 898.1,
+  "raw_json_kb": 4207.4,
+  "gzip_kb": 719.5,
+  "xmltv_raw_kb": 12911.7,
+  "xmltv_gzip_kb": 879.1,
   "sources": [
     {
       "priority": 1,
@@ -61,12 +61,12 @@
       "url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "final_url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "offset_min": 0,
-      "xml_kb": 345466.3,
+      "xml_kb": 342030.2,
       "status": "OK",
       "channels_added": 0,
-      "total_progs_seen": 321249,
-      "first_show_ist": "2026-12-13 00:00 IST",
-      "last_show_ist": "2026-12-20 13:10 IST"
+      "total_progs_seen": 317794,
+      "first_show_ist": "2026-12-14 00:00 IST",
+      "last_show_ist": "2026-12-21 13:30 IST"
     },
     {
       "priority": 6,
@@ -94,10 +94,10 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 62278.5,
+      "xml_kb": 61443.1,
       "status": "OK",
       "channels_added": 453,
-      "total_progs_seen": 99723,
+      "total_progs_seen": 98400,
       "first_show_ist": "2026-12-14 00:00 IST",
       "last_show_ist": "2026-12-17 23:58 IST"
     }
