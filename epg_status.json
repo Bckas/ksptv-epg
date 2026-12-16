@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-16 00:15:57 IST",
-  "channels": 2882,
-  "raw_json_kb": 1666.9,
-  "gzip_kb": 297.8,
-  "xmltv_raw_kb": 4962.0,
-  "xmltv_gzip_kb": 368.3,
+  "updated_ist": "2026-12-16 06:56:05 IST",
+  "channels": 1599,
+  "raw_json_kb": 1665.7,
+  "gzip_kb": 294.0,
+  "xmltv_raw_kb": 4959.2,
+  "xmltv_gzip_kb": 359.3,
   "sources": [
     {
       "priority": 1,
@@ -25,24 +25,24 @@
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
       "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
       "offset_min": 0,
-      "xml_kb": 34887.8,
+      "xml_kb": 33779.5,
       "status": "OK",
-      "channels_added": 143,
-      "total_progs_seen": 21538,
-      "first_show_ist": "2026-12-15 00:00 IST",
-      "last_show_ist": "2026-12-15 23:59 IST"
+      "channels_added": 151,
+      "total_progs_seen": 21047,
+      "first_show_ist": "2026-12-16 00:00 IST",
+      "last_show_ist": "2026-12-16 23:59 IST"
     },
     {
       "priority": 3,
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
       "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
       "offset_min": 0,
-      "xml_kb": 10372.9,
+      "xml_kb": 10216.5,
       "status": "OK",
-      "channels_added": 312,
-      "total_progs_seen": 29552,
-      "first_show_ist": "2026-12-15 00:00 IST",
-      "last_show_ist": "2026-12-15 23:59 IST"
+      "channels_added": 311,
+      "total_progs_seen": 29135,
+      "first_show_ist": "2026-12-16 00:00 IST",
+      "last_show_ist": "2026-12-16 23:59 IST"
     },
     {
       "priority": 4,
@@ -51,7 +51,7 @@
       "offset_min": 0,
       "xml_kb": 48541.8,
       "status": "OK",
-      "channels_added": 1283,
+      "channels_added": 0,
       "total_progs_seen": 89146,
       "first_show_ist": "2026-12-14 00:00 IST",
       "last_show_ist": "2026-12-15 23:59 IST"
@@ -63,7 +63,7 @@
       "offset_min": 0,
       "xml_kb": 346068.8,
       "status": "OK",
-      "channels_added": 18,
+      "channels_added": 10,
       "total_progs_seen": 318542,
       "first_show_ist": "2026-12-15 00:00 IST",
       "last_show_ist": "2026-12-22 19:40 IST"
@@ -94,11 +94,11 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 54634.0,
+      "xml_kb": 50640.8,
       "status": "OK",
-      "channels_added": 453,
-      "total_progs_seen": 87685,
-      "first_show_ist": "2026-12-15 05:00 IST",
+      "channels_added": 454,
+      "total_progs_seen": 81215,
+      "first_show_ist": "2026-12-15 13:00 IST",
       "last_show_ist": "2026-12-18 23:59 IST"
     }
   ]
