@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-16 10:57:58 IST",
+  "updated_ist": "2026-12-16 11:06:23 IST",
   "channels": 1599,
-  "raw_json_kb": 2353.7,
-  "gzip_kb": 411.4,
-  "xmltv_raw_kb": 7218.7,
-  "xmltv_gzip_kb": 504.9,
+  "raw_json_kb": 2320.0,
+  "gzip_kb": 405.8,
+  "xmltv_raw_kb": 7112.5,
+  "xmltv_gzip_kb": 497.7,
   "sources": [
     {
       "priority": 1,
@@ -70,27 +70,6 @@
     },
     {
       "priority": 6,
-      "url": "https://epg.goveloz.me/airtel.xml.gz",
-      "offset_min": 0,
-      "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-      "channels_added": 0
-    },
-    {
-      "priority": 7,
-      "url": "https://epg.goveloz.me/dishtv.xml.gz",
-      "offset_min": 0,
-      "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-      "channels_added": 0
-    },
-    {
-      "priority": 8,
-      "url": "https://epg.goveloz.me/tataplay.xml.gz",
-      "offset_min": 0,
-      "status": "ERROR: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-      "channels_added": 0
-    },
-    {
-      "priority": 9,
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
