@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-17 19:31:02 IST",
+  "updated_ist": "2026-12-18 00:15:56 IST",
   "channels": 2877,
-  "raw_json_kb": 3713.9,
-  "gzip_kb": 637.3,
-  "xmltv_raw_kb": 11353.4,
-  "xmltv_gzip_kb": 780.1,
+  "raw_json_kb": 3216.8,
+  "gzip_kb": 555.6,
+  "xmltv_raw_kb": 9775.5,
+  "xmltv_gzip_kb": 678.1,
   "sources": [
     {
       "priority": 1,
@@ -15,7 +15,7 @@
       "offset_min": 0,
       "xml_kb": 15605.5,
       "status": "OK",
-      "channels_added": 683,
+      "channels_added": 679,
       "total_progs_seen": 27712,
       "first_show_ist": "2026-12-17 00:00 IST",
       "last_show_ist": "2026-12-18 06:50 IST"
@@ -27,7 +27,7 @@
       "offset_min": 0,
       "xml_kb": 34732.7,
       "status": "OK",
-      "channels_added": 150,
+      "channels_added": 144,
       "total_progs_seen": 21442,
       "first_show_ist": "2026-12-17 00:00 IST",
       "last_show_ist": "2026-12-17 23:59 IST"
@@ -49,10 +49,10 @@
       "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "final_url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "offset_min": 0,
-      "xml_kb": 47419.4,
+      "xml_kb": 48088.2,
       "status": "OK",
       "channels_added": 1281,
-      "total_progs_seen": 87522,
+      "total_progs_seen": 88385,
       "first_show_ist": "2026-12-17 00:00 IST",
       "last_show_ist": "2026-12-18 23:59 IST"
     },
@@ -63,7 +63,7 @@
       "offset_min": 0,
       "xml_kb": 349014.4,
       "status": "OK",
-      "channels_added": 1,
+      "channels_added": 11,
       "total_progs_seen": 325161,
       "first_show_ist": "2026-12-17 00:00 IST",
       "last_show_ist": "2026-12-24 06:00 IST"
@@ -73,11 +73,11 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 58871.1,
+      "xml_kb": 54714.6,
       "status": "OK",
       "channels_added": 454,
-      "total_progs_seen": 94484,
-      "first_show_ist": "2026-12-17 00:00 IST",
+      "total_progs_seen": 87832,
+      "first_show_ist": "2026-12-17 05:30 IST",
       "last_show_ist": "2026-12-20 23:59 IST"
     }
   ]
