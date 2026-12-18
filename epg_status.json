@@ -1,24 +1,24 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-18 06:56:00 IST",
+  "updated_ist": "2026-12-18 13:31:00 IST",
   "channels": 2874,
-  "raw_json_kb": 3073.8,
-  "gzip_kb": 547.2,
-  "xmltv_raw_kb": 9290.9,
-  "xmltv_gzip_kb": 668.5,
+  "raw_json_kb": 4278.3,
+  "gzip_kb": 736.7,
+  "xmltv_raw_kb": 13152.0,
+  "xmltv_gzip_kb": 899.6,
   "sources": [
     {
       "priority": 1,
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
       "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
       "offset_min": 0,
-      "xml_kb": 15605.5,
+      "xml_kb": 15916.8,
       "status": "OK",
-      "channels_added": 679,
-      "total_progs_seen": 27712,
-      "first_show_ist": "2026-12-17 00:00 IST",
-      "last_show_ist": "2026-12-18 06:50 IST"
+      "channels_added": 684,
+      "total_progs_seen": 28312,
+      "first_show_ist": "2026-12-18 00:00 IST",
+      "last_show_ist": "2026-12-19 06:50 IST"
     },
     {
       "priority": 2,
@@ -49,12 +49,12 @@
       "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "final_url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "offset_min": 0,
-      "xml_kb": 48088.2,
+      "xml_kb": 47801.4,
       "status": "OK",
       "channels_added": 1281,
-      "total_progs_seen": 88385,
-      "first_show_ist": "2026-12-17 00:00 IST",
-      "last_show_ist": "2026-12-18 23:59 IST"
+      "total_progs_seen": 88038,
+      "first_show_ist": "2026-12-18 00:00 IST",
+      "last_show_ist": "2026-12-19 23:59 IST"
     },
     {
       "priority": 5,
@@ -63,7 +63,7 @@
       "offset_min": 0,
       "xml_kb": 314919.7,
       "status": "OK",
-      "channels_added": 5,
+      "channels_added": 0,
       "total_progs_seen": 304352,
       "first_show_ist": "2026-12-17 00:00 IST",
       "last_show_ist": "2026-12-25 03:50 IST"
@@ -73,12 +73,12 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 50726.6,
+      "xml_kb": 62191.7,
       "status": "OK",
       "channels_added": 453,
-      "total_progs_seen": 81384,
-      "first_show_ist": "2026-12-17 13:00 IST",
-      "last_show_ist": "2026-12-20 23:59 IST"
+      "total_progs_seen": 99463,
+      "first_show_ist": "2026-12-18 00:00 IST",
+      "last_show_ist": "2026-12-21 23:59 IST"
     }
   ]
 }
