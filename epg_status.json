@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-18 00:59:38 IST",
-  "channels": 2877,
-  "raw_json_kb": 3163.1,
-  "gzip_kb": 545.4,
-  "xmltv_raw_kb": 9609.8,
-  "xmltv_gzip_kb": 665.4,
+  "updated_ist": "2026-12-18 05:36:10 IST",
+  "channels": 2617,
+  "raw_json_kb": 2953.5,
+  "gzip_kb": 519.8,
+  "xmltv_raw_kb": 8930.5,
+  "xmltv_gzip_kb": 632.3,
   "sources": [
     {
       "priority": 1,
@@ -27,7 +27,7 @@
       "offset_min": 0,
       "xml_kb": 34732.7,
       "status": "OK",
-      "channels_added": 143,
+      "channels_added": 3,
       "total_progs_seen": 21442,
       "first_show_ist": "2026-12-17 00:00 IST",
       "last_show_ist": "2026-12-17 23:59 IST"
@@ -39,7 +39,7 @@
       "offset_min": 0,
       "xml_kb": 10354.9,
       "status": "OK",
-      "channels_added": 309,
+      "channels_added": 11,
       "total_progs_seen": 29492,
       "first_show_ist": "2026-12-17 00:00 IST",
       "last_show_ist": "2026-12-17 23:59 IST"
@@ -51,7 +51,7 @@
       "offset_min": 0,
       "xml_kb": 48088.2,
       "status": "OK",
-      "channels_added": 1281,
+      "channels_added": 1285,
       "total_progs_seen": 88385,
       "first_show_ist": "2026-12-17 00:00 IST",
       "last_show_ist": "2026-12-18 23:59 IST"
@@ -61,23 +61,23 @@
       "url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "final_url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "offset_min": 0,
-      "xml_kb": 349014.4,
+      "xml_kb": 314919.7,
       "status": "OK",
-      "channels_added": 11,
-      "total_progs_seen": 325161,
+      "channels_added": 162,
+      "total_progs_seen": 304352,
       "first_show_ist": "2026-12-17 00:00 IST",
-      "last_show_ist": "2026-12-24 06:00 IST"
+      "last_show_ist": "2026-12-25 03:50 IST"
     },
     {
       "priority": 6,
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 54714.6,
+      "xml_kb": 52045.7,
       "status": "OK",
-      "channels_added": 454,
-      "total_progs_seen": 87832,
-      "first_show_ist": "2026-12-17 05:30 IST",
+      "channels_added": 477,
+      "total_progs_seen": 83506,
+      "first_show_ist": "2026-12-17 12:00 IST",
       "last_show_ist": "2026-12-20 23:59 IST"
     }
   ]
