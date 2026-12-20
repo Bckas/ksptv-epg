@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-20 16:58:12 IST",
+  "updated_ist": "2026-12-20 19:30:52 IST",
   "channels": 2868,
-  "raw_json_kb": 3973.3,
-  "gzip_kb": 691.9,
-  "xmltv_raw_kb": 12154.3,
-  "xmltv_gzip_kb": 845.9,
+  "raw_json_kb": 3700.2,
+  "gzip_kb": 645.0,
+  "xmltv_raw_kb": 11289.3,
+  "xmltv_gzip_kb": 790.0,
   "sources": [
     {
       "priority": 1,
@@ -27,7 +27,7 @@
       "offset_min": 0,
       "xml_kb": 33079.9,
       "status": "OK",
-      "channels_added": 151,
+      "channels_added": 150,
       "total_progs_seen": 20711,
       "first_show_ist": "2026-12-20 00:00 IST",
       "last_show_ist": "2026-12-20 23:59 IST"
@@ -49,10 +49,10 @@
       "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "final_url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "offset_min": 0,
-      "xml_kb": 47170.7,
+      "xml_kb": 47224.9,
       "status": "OK",
       "channels_added": 1282,
-      "total_progs_seen": 87257,
+      "total_progs_seen": 87267,
       "first_show_ist": "2026-12-20 00:00 IST",
       "last_show_ist": "2026-12-21 23:59 IST"
     },
@@ -63,7 +63,7 @@
       "offset_min": 0,
       "xml_kb": 316353.0,
       "status": "OK",
-      "channels_added": 0,
+      "channels_added": 1,
       "total_progs_seen": 304892,
       "first_show_ist": "2026-12-19 21:00 IST",
       "last_show_ist": "2026-12-27 03:00 IST"
@@ -73,10 +73,10 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 61411.3,
+      "xml_kb": 60213.9,
       "status": "OK",
       "channels_added": 454,
-      "total_progs_seen": 98923,
+      "total_progs_seen": 96997,
       "first_show_ist": "2026-12-20 00:00 IST",
       "last_show_ist": "2026-12-23 23:58 IST"
     }
