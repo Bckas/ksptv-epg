@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-21 00:16:00 IST",
-  "channels": 2868,
-  "raw_json_kb": 3220.8,
-  "gzip_kb": 559.5,
-  "xmltv_raw_kb": 9772.9,
-  "xmltv_gzip_kb": 683.4,
+  "updated_ist": "2026-12-21 02:28:24 IST",
+  "channels": 2638,
+  "raw_json_kb": 3225.8,
+  "gzip_kb": 560.7,
+  "xmltv_raw_kb": 9794.5,
+  "xmltv_gzip_kb": 683.2,
   "sources": [
     {
       "priority": 1,
@@ -27,7 +27,7 @@
       "offset_min": 0,
       "xml_kb": 33079.9,
       "status": "OK",
-      "channels_added": 144,
+      "channels_added": 23,
       "total_progs_seen": 20711,
       "first_show_ist": "2026-12-20 00:00 IST",
       "last_show_ist": "2026-12-20 23:59 IST"
@@ -39,7 +39,7 @@
       "offset_min": 0,
       "xml_kb": 10008.4,
       "status": "OK",
-      "channels_added": 297,
+      "channels_added": 45,
       "total_progs_seen": 28579,
       "first_show_ist": "2026-12-20 00:00 IST",
       "last_show_ist": "2026-12-20 23:59 IST"
@@ -51,7 +51,7 @@
       "offset_min": 0,
       "xml_kb": 47224.9,
       "status": "OK",
-      "channels_added": 1282,
+      "channels_added": 1286,
       "total_progs_seen": 87267,
       "first_show_ist": "2026-12-20 00:00 IST",
       "last_show_ist": "2026-12-21 23:59 IST"
@@ -63,7 +63,7 @@
       "offset_min": 0,
       "xml_kb": 316353.0,
       "status": "OK",
-      "channels_added": 24,
+      "channels_added": 143,
       "total_progs_seen": 304892,
       "first_show_ist": "2026-12-19 21:00 IST",
       "last_show_ist": "2026-12-27 03:00 IST"
@@ -73,11 +73,11 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 56035.1,
+      "xml_kb": 54730.3,
       "status": "OK",
-      "channels_added": 454,
-      "total_progs_seen": 90279,
-      "first_show_ist": "2026-12-20 05:30 IST",
+      "channels_added": 474,
+      "total_progs_seen": 88108,
+      "first_show_ist": "2026-12-20 09:00 IST",
       "last_show_ist": "2026-12-23 23:58 IST"
     }
   ]
