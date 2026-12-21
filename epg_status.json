@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-21 02:28:24 IST",
-  "channels": 2638,
-  "raw_json_kb": 3225.8,
-  "gzip_kb": 560.7,
-  "xmltv_raw_kb": 9794.5,
-  "xmltv_gzip_kb": 683.2,
+  "updated_ist": "2026-12-21 05:45:16 IST",
+  "channels": 2610,
+  "raw_json_kb": 2947.3,
+  "gzip_kb": 518.9,
+  "xmltv_raw_kb": 8909.1,
+  "xmltv_gzip_kb": 631.7,
   "sources": [
     {
       "priority": 1,
@@ -27,7 +27,7 @@
       "offset_min": 0,
       "xml_kb": 33079.9,
       "status": "OK",
-      "channels_added": 23,
+      "channels_added": 6,
       "total_progs_seen": 20711,
       "first_show_ist": "2026-12-20 00:00 IST",
       "last_show_ist": "2026-12-20 23:59 IST"
@@ -39,7 +39,7 @@
       "offset_min": 0,
       "xml_kb": 10008.4,
       "status": "OK",
-      "channels_added": 45,
+      "channels_added": 14,
       "total_progs_seen": 28579,
       "first_show_ist": "2026-12-20 00:00 IST",
       "last_show_ist": "2026-12-20 23:59 IST"
@@ -61,23 +61,23 @@
       "url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "final_url": "https://mrxtron.github.io/XtroEPG/epg.xml.gz",
       "offset_min": 0,
-      "xml_kb": 316353.0,
+      "xml_kb": 311632.2,
       "status": "OK",
-      "channels_added": 143,
-      "total_progs_seen": 304892,
-      "first_show_ist": "2026-12-19 21:00 IST",
-      "last_show_ist": "2026-12-27 03:00 IST"
+      "channels_added": 159,
+      "total_progs_seen": 298980,
+      "first_show_ist": "2026-12-20 21:00 IST",
+      "last_show_ist": "2026-12-28 03:20 IST"
     },
     {
       "priority": 6,
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 54730.3,
+      "xml_kb": 53440.5,
       "status": "OK",
-      "channels_added": 474,
-      "total_progs_seen": 88108,
-      "first_show_ist": "2026-12-20 09:00 IST",
+      "channels_added": 478,
+      "total_progs_seen": 85986,
+      "first_show_ist": "2026-12-20 12:00 IST",
       "last_show_ist": "2026-12-23 23:58 IST"
     }
   ]
