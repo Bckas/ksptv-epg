@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-22 00:15:55 IST",
-  "channels": 2883,
-  "raw_json_kb": 3219.6,
-  "gzip_kb": 554.6,
-  "xmltv_raw_kb": 9790.0,
-  "xmltv_gzip_kb": 676.9,
+  "updated_ist": "2026-12-22 02:10:24 IST",
+  "channels": 2637,
+  "raw_json_kb": 3221.9,
+  "gzip_kb": 559.2,
+  "xmltv_raw_kb": 9797.8,
+  "xmltv_gzip_kb": 679.6,
   "sources": [
     {
       "priority": 1,
@@ -27,7 +27,7 @@
       "offset_min": 0,
       "xml_kb": 34308.1,
       "status": "OK",
-      "channels_added": 144,
+      "channels_added": 26,
       "total_progs_seen": 21295,
       "first_show_ist": "2026-12-21 00:00 IST",
       "last_show_ist": "2026-12-21 23:59 IST"
@@ -39,7 +39,7 @@
       "offset_min": 0,
       "xml_kb": 10349.3,
       "status": "OK",
-      "channels_added": 312,
+      "channels_added": 43,
       "total_progs_seen": 29537,
       "first_show_ist": "2026-12-21 00:00 IST",
       "last_show_ist": "2026-12-21 23:59 IST"
@@ -49,10 +49,10 @@
       "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "final_url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "offset_min": 0,
-      "xml_kb": 47814.8,
+      "xml_kb": 47963.6,
       "status": "OK",
-      "channels_added": 1282,
-      "total_progs_seen": 88253,
+      "channels_added": 1286,
+      "total_progs_seen": 88370,
       "first_show_ist": "2026-12-21 00:00 IST",
       "last_show_ist": "2026-12-22 23:59 IST"
     },
@@ -63,7 +63,7 @@
       "offset_min": 0,
       "xml_kb": 311632.2,
       "status": "OK",
-      "channels_added": 7,
+      "channels_added": 123,
       "total_progs_seen": 298980,
       "first_show_ist": "2026-12-20 21:00 IST",
       "last_show_ist": "2026-12-28 03:20 IST"
@@ -73,11 +73,11 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 56068.2,
+      "xml_kb": 54727.1,
       "status": "OK",
-      "channels_added": 454,
-      "total_progs_seen": 90101,
-      "first_show_ist": "2026-12-21 05:30 IST",
+      "channels_added": 475,
+      "total_progs_seen": 87914,
+      "first_show_ist": "2026-12-21 09:00 IST",
       "last_show_ist": "2026-12-24 23:59 IST"
     }
   ]
