@@ -1,24 +1,24 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-22 06:56:13 IST",
+  "updated_ist": "2026-12-22 08:00:48 IST",
   "channels": 2867,
-  "raw_json_kb": 3091.7,
-  "gzip_kb": 548.6,
-  "xmltv_raw_kb": 9340.9,
-  "xmltv_gzip_kb": 669.9,
+  "raw_json_kb": 3824.4,
+  "gzip_kb": 671.7,
+  "xmltv_raw_kb": 11745.3,
+  "xmltv_gzip_kb": 824.2,
   "sources": [
     {
       "priority": 1,
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
       "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
       "offset_min": 0,
-      "xml_kb": 15232.5,
+      "xml_kb": 15737.1,
       "status": "OK",
       "channels_added": 684,
-      "total_progs_seen": 26942,
-      "first_show_ist": "2026-12-21 00:00 IST",
-      "last_show_ist": "2026-12-22 06:50 IST"
+      "total_progs_seen": 27650,
+      "first_show_ist": "2026-12-22 00:00 IST",
+      "last_show_ist": "2026-12-23 06:50 IST"
     },
     {
       "priority": 2,
@@ -73,11 +73,11 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 52090.2,
+      "xml_kb": 50707.9,
       "status": "OK",
       "channels_added": 454,
-      "total_progs_seen": 83643,
-      "first_show_ist": "2026-12-21 11:00 IST",
+      "total_progs_seen": 81411,
+      "first_show_ist": "2026-12-21 16:30 IST",
       "last_show_ist": "2026-12-24 23:59 IST"
     }
   ]
