@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-24 00:01:31 IST",
+  "updated_ist": "2026-12-24 00:16:02 IST",
   "channels": 2879,
-  "raw_json_kb": 3242.4,
-  "gzip_kb": 558.1,
-  "xmltv_raw_kb": 9848.1,
-  "xmltv_gzip_kb": 681.6,
+  "raw_json_kb": 3233.3,
+  "gzip_kb": 556.9,
+  "xmltv_raw_kb": 9821.1,
+  "xmltv_gzip_kb": 679.8,
   "sources": [
     {
       "priority": 1,
