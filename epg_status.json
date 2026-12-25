@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-25 15:15:18 IST",
-  "channels": 2875,
-  "raw_json_kb": 4163.0,
-  "gzip_kb": 718.5,
-  "xmltv_raw_kb": 12736.6,
-  "xmltv_gzip_kb": 880.4,
+  "updated_ist": "2026-12-25 19:30:55 IST",
+  "channels": 2606,
+  "raw_json_kb": 3660.2,
+  "gzip_kb": 629.3,
+  "xmltv_raw_kb": 11159.0,
+  "xmltv_gzip_kb": 771.0,
   "sources": [
     {
       "priority": 1,
@@ -27,7 +27,7 @@
       "offset_min": 0,
       "xml_kb": 34289.0,
       "status": "OK",
-      "channels_added": 147,
+      "channels_added": 146,
       "total_progs_seen": 21294,
       "first_show_ist": "2026-12-25 00:00 IST",
       "last_show_ist": "2026-12-25 23:59 IST"
@@ -35,14 +35,9 @@
     {
       "priority": 3,
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
-      "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
       "offset_min": 0,
-      "xml_kb": 10142.8,
-      "status": "OK",
-      "channels_added": 307,
-      "total_progs_seen": 29451,
-      "first_show_ist": "2026-12-25 00:00 IST",
-      "last_show_ist": "2026-12-25 23:59 IST"
+      "status": "ERROR: HTTP Error 503: Backend.max_conn reached",
+      "channels_added": 0
     },
     {
       "priority": 4,
@@ -51,7 +46,7 @@
       "offset_min": 0,
       "xml_kb": 47583.5,
       "status": "OK",
-      "channels_added": 1282,
+      "channels_added": 1284,
       "total_progs_seen": 88029,
       "first_show_ist": "2026-12-25 00:00 IST",
       "last_show_ist": "2026-12-26 23:59 IST"
@@ -63,7 +58,7 @@
       "offset_min": 0,
       "xml_kb": 314098.6,
       "status": "OK",
-      "channels_added": 1,
+      "channels_added": 14,
       "total_progs_seen": 304666,
       "first_show_ist": "2026-12-24 00:00 IST",
       "last_show_ist": "2027-01-01 04:40 IST"
@@ -73,10 +68,10 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 61815.7,
+      "xml_kb": 59439.8,
       "status": "OK",
-      "channels_added": 455,
-      "total_progs_seen": 99581,
+      "channels_added": 479,
+      "total_progs_seen": 95755,
       "first_show_ist": "2026-12-25 00:00 IST",
       "last_show_ist": "2026-12-28 23:59 IST"
     }
