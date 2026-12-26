@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-26 13:30:50 IST",
+  "updated_ist": "2026-12-26 14:48:38 IST",
   "channels": 2873,
-  "raw_json_kb": 3144.5,
-  "gzip_kb": 559.9,
-  "xmltv_raw_kb": 9580.7,
-  "xmltv_gzip_kb": 692.5,
+  "raw_json_kb": 3006.2,
+  "gzip_kb": 536.7,
+  "xmltv_raw_kb": 9145.5,
+  "xmltv_gzip_kb": 664.4,
   "sources": [
     {
       "priority": 1,
@@ -73,10 +73,10 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 63263.6,
+      "xml_kb": 62417.2,
       "status": "OK",
       "channels_added": 455,
-      "total_progs_seen": 102187,
+      "total_progs_seen": 100839,
       "first_show_ist": "2026-12-26 00:00 IST",
       "last_show_ist": "2026-12-29 23:59 IST"
     }
