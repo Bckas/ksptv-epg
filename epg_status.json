@@ -1,60 +1,40 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-26 06:17:38 IST",
-  "channels": 2615,
-  "raw_json_kb": 2884.9,
-  "gzip_kb": 511.2,
-  "xmltv_raw_kb": 8690.3,
-  "xmltv_gzip_kb": 624.2,
+  "updated_ist": "2026-12-26 06:56:08 IST",
+  "channels": 1320,
+  "raw_json_kb": 2457.8,
+  "gzip_kb": 419.6,
+  "xmltv_raw_kb": 7583.0,
+  "xmltv_gzip_kb": 512.7,
   "sources": [
     {
       "priority": 1,
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
-      "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
       "offset_min": 0,
-      "xml_kb": 15916.6,
-      "status": "OK",
-      "channels_added": 663,
-      "total_progs_seen": 28079,
-      "first_show_ist": "2026-12-25 00:00 IST",
-      "last_show_ist": "2026-12-26 06:50 IST"
+      "status": "ERROR: HTTP Error 503: Backend.max_conn reached",
+      "channels_added": 0
     },
     {
       "priority": 2,
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
-      "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
       "offset_min": 0,
-      "xml_kb": 34289.0,
-      "status": "OK",
-      "channels_added": 3,
-      "total_progs_seen": 21294,
-      "first_show_ist": "2026-12-25 00:00 IST",
-      "last_show_ist": "2026-12-25 23:59 IST"
+      "status": "ERROR: HTTP Error 503: Backend.max_conn reached",
+      "channels_added": 0
     },
     {
       "priority": 3,
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
-      "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
       "offset_min": 0,
-      "xml_kb": 10142.8,
-      "status": "OK",
-      "channels_added": 14,
-      "total_progs_seen": 29451,
-      "first_show_ist": "2026-12-25 00:00 IST",
-      "last_show_ist": "2026-12-25 23:59 IST"
+      "status": "ERROR: HTTP Error 503: Backend.max_conn reached",
+      "channels_added": 0
     },
     {
       "priority": 4,
       "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
-      "final_url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "offset_min": 0,
-      "xml_kb": 47876.6,
-      "status": "OK",
-      "channels_added": 1286,
-      "total_progs_seen": 88426,
-      "first_show_ist": "2026-12-25 00:00 IST",
-      "last_show_ist": "2026-12-26 23:59 IST"
+      "status": "ERROR: HTTP Error 503: Backend.max_conn reached",
+      "channels_added": 0
     },
     {
       "priority": 5,
@@ -63,7 +43,7 @@
       "offset_min": 0,
       "xml_kb": 314098.6,
       "status": "OK",
-      "channels_added": 171,
+      "channels_added": 840,
       "total_progs_seen": 304666,
       "first_show_ist": "2026-12-24 00:00 IST",
       "last_show_ist": "2027-01-01 04:40 IST"
@@ -75,7 +55,7 @@
       "offset_min": 0,
       "xml_kb": 51408.8,
       "status": "OK",
-      "channels_added": 478,
+      "channels_added": 480,
       "total_progs_seen": 82739,
       "first_show_ist": "2026-12-25 11:30 IST",
       "last_show_ist": "2026-12-28 23:59 IST"
