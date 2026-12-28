@@ -1,11 +1,11 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-28 18:23:07 IST",
+  "updated_ist": "2026-12-28 18:23:53 IST",
   "channels": 2861,
-  "raw_json_kb": 4221.8,
+  "raw_json_kb": 4221.7,
   "gzip_kb": 721.9,
-  "xmltv_raw_kb": 12772.8,
+  "xmltv_raw_kb": 12772.6,
   "xmltv_gzip_kb": 878.4,
   "sources": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "priority": 2,
-      "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
+      "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz#",
       "final_url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
       "offset_min": 0,
       "xml_kb": 47912.2,
