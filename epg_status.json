@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-28 18:30:18 IST",
-  "channels": 2860,
-  "raw_json_kb": 4200.3,
-  "gzip_kb": 718.4,
-  "xmltv_raw_kb": 12706.4,
-  "xmltv_gzip_kb": 874.1,
+  "updated_ist": "2026-12-28 18:34:19 IST",
+  "channels": 1154,
+  "raw_json_kb": 1777.8,
+  "gzip_kb": 309.1,
+  "xmltv_raw_kb": 5492.2,
+  "xmltv_gzip_kb": 370.2,
   "sources": [
     {
       "priority": 1,
@@ -24,73 +24,48 @@
     },
     {
       "priority": 2,
-      "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz#",
-      "final_url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.gz",
+      "url": "https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/jiotv.xml.g",
       "offset_min": 0,
-      "xml_kb": 47912.2,
-      "status": "OK",
-      "channels_added": 174,
+      "status": "ERROR: HTTP Error 404: Not Found",
+      "channels_added": 0,
       "channels_upgraded": 0,
-      "skipped_expired": 0,
-      "total_progs_seen": 88655,
-      "first_show_ist": "2026-12-28 00:00 IST",
-      "last_show_ist": "2026-12-29 23:59 IST"
+      "skipped_expired": 0
     },
     {
       "priority": 3,
-      "url": "https://epg.lat/files/in.xml.gz#",
-      "final_url": "https://epg.lat/files/in.xml.gz",
+      "url": "https://epg.lat/files/in.xml.g",
       "offset_min": 0,
-      "xml_kb": 59902.4,
-      "status": "OK",
-      "channels_added": 690,
+      "status": "ERROR: Not XMLTV (got 320.8 KB from https://ge.m3uiptv.com/epg-tv-xml/)",
+      "channels_added": 0,
       "channels_upgraded": 0,
-      "skipped_expired": 0,
-      "total_progs_seen": 96276,
-      "first_show_ist": "2026-12-28 00:00 IST",
-      "last_show_ist": "2026-12-31 23:59 IST"
+      "skipped_expired": 0
     },
     {
       "priority": 4,
-      "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz#",
-      "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
+      "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.g",
       "offset_min": 0,
-      "xml_kb": 15439.8,
-      "status": "OK",
-      "channels_added": 457,
+      "status": "ERROR: HTTP Error 404: Not Found",
+      "channels_added": 0,
       "channels_upgraded": 0,
-      "skipped_expired": 12,
-      "total_progs_seen": 26949,
-      "first_show_ist": "2026-12-28 00:00 IST",
-      "last_show_ist": "2026-12-29 06:50 IST"
+      "skipped_expired": 0
     },
     {
       "priority": 5,
-      "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz#",
-      "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
+      "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.g",
       "offset_min": 0,
-      "xml_kb": 9801.0,
-      "status": "OK",
-      "channels_added": 315,
+      "status": "ERROR: HTTP Error 404: Not Found",
+      "channels_added": 0,
       "channels_upgraded": 0,
-      "skipped_expired": 0,
-      "total_progs_seen": 29918,
-      "first_show_ist": "2026-12-28 00:00 IST",
-      "last_show_ist": "2026-12-28 23:59 IST"
+      "skipped_expired": 0
     },
     {
       "priority": 6,
-      "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz#",
-      "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
+      "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.g",
       "offset_min": 0,
-      "xml_kb": 34177.7,
-      "status": "OK",
-      "channels_added": 70,
+      "status": "ERROR: HTTP Error 404: Not Found",
+      "channels_added": 0,
       "channels_upgraded": 0,
-      "skipped_expired": 0,
-      "total_progs_seen": 21246,
-      "first_show_ist": "2026-12-28 00:00 IST",
-      "last_show_ist": "2026-12-28 23:59 IST"
+      "skipped_expired": 0
     }
   ]
 }
