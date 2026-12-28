@@ -31,7 +31,7 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 HOURS_PAST = 2
 HOURS_FUTURE = 36
-MAX_SHOWS_PER_CH = 48
+MAX_SHOWS_PER_CH = 96
 
 # If an already-added channel has less than 4h of future EPG left, allow a later
 # source to replace it if the later source extends coverage by at least 1h.
