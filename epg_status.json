@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-29 03:23:06 IST",
-  "channels": 2490,
-  "raw_json_kb": 3913.4,
-  "gzip_kb": 652.5,
-  "xmltv_raw_kb": 11642.2,
-  "xmltv_gzip_kb": 782.4,
+  "updated_ist": "2026-12-29 06:55:57 IST",
+  "channels": 2831,
+  "raw_json_kb": 4452.5,
+  "gzip_kb": 742.2,
+  "xmltv_raw_kb": 13247.1,
+  "xmltv_gzip_kb": 899.9,
   "sources": [
     {
       "priority": 1,
@@ -41,13 +41,13 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 54383.5,
+      "xml_kb": 51716.4,
       "status": "OK",
       "channels_added": 690,
       "channels_upgraded": 0,
       "skipped_expired": 0,
-      "total_progs_seen": 87372,
-      "first_show_ist": "2026-12-28 09:00 IST",
+      "total_progs_seen": 83043,
+      "first_show_ist": "2026-12-28 11:00 IST",
       "last_show_ist": "2026-12-31 23:59 IST"
     },
     {
@@ -57,9 +57,9 @@
       "offset_min": 0,
       "xml_kb": 15439.8,
       "status": "OK",
-      "channels_added": 452,
+      "channels_added": 424,
       "channels_upgraded": 0,
-      "skipped_expired": 0,
+      "skipped_expired": 40,
       "total_progs_seen": 26949,
       "first_show_ist": "2026-12-28 00:00 IST",
       "last_show_ist": "2026-12-29 06:50 IST"
@@ -69,28 +69,28 @@
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
       "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/tataplay.xml.gz",
       "offset_min": 0,
-      "xml_kb": 9801.0,
+      "xml_kb": 9832.5,
       "status": "OK",
-      "channels_added": 17,
-      "channels_upgraded": 0,
-      "skipped_expired": 42,
-      "total_progs_seen": 29918,
-      "first_show_ist": "2026-12-28 00:00 IST",
-      "last_show_ist": "2026-12-28 23:59 IST"
+      "channels_added": 320,
+      "channels_upgraded": 283,
+      "skipped_expired": 0,
+      "total_progs_seen": 29997,
+      "first_show_ist": "2026-12-29 00:00 IST",
+      "last_show_ist": "2026-12-29 23:59 IST"
     },
     {
       "priority": 6,
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
       "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
       "offset_min": 0,
-      "xml_kb": 34177.7,
+      "xml_kb": 34691.4,
       "status": "OK",
-      "channels_added": 3,
-      "channels_upgraded": 0,
-      "skipped_expired": 36,
-      "total_progs_seen": 21246,
-      "first_show_ist": "2026-12-28 00:00 IST",
-      "last_show_ist": "2026-12-28 23:59 IST"
+      "channels_added": 69,
+      "channels_upgraded": 10,
+      "skipped_expired": 0,
+      "total_progs_seen": 21388,
+      "first_show_ist": "2026-12-29 00:00 IST",
+      "last_show_ist": "2026-12-29 23:59 IST"
     }
   ]
 }
