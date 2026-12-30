@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-30 06:56:01 IST",
-  "channels": 2763,
-  "raw_json_kb": 5663.5,
-  "gzip_kb": 917.2,
-  "xmltv_raw_kb": 16983.1,
-  "xmltv_gzip_kb": 1095.9,
+  "updated_ist": "2026-12-30 09:59:27 IST",
+  "channels": 2870,
+  "raw_json_kb": 6051.4,
+  "gzip_kb": 979.6,
+  "xmltv_raw_kb": 18302.9,
+  "xmltv_gzip_kb": 1175.2,
   "sources": [
     {
       "priority": 1,
@@ -41,12 +41,12 @@
       "url": "https://epg.lat/files/in.xml.gz",
       "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 51284.9,
+      "xml_kb": 49913.5,
       "status": "OK",
       "channels_added": 690,
       "channels_upgraded": 0,
       "skipped_expired": 0,
-      "total_progs_seen": 82300,
+      "total_progs_seen": 80061,
       "first_show_ist": "2026-12-29 13:00 IST",
       "last_show_ist": "2027-01-01 23:59 IST"
     },
@@ -55,14 +55,14 @@
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
       "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/airtel.xml.gz",
       "offset_min": 0,
-      "xml_kb": 15939.3,
+      "xml_kb": 15968.1,
       "status": "OK",
-      "channels_added": 421,
+      "channels_added": 469,
       "channels_upgraded": 0,
-      "skipped_expired": 58,
-      "total_progs_seen": 27851,
-      "first_show_ist": "2026-12-29 00:00 IST",
-      "last_show_ist": "2026-12-30 06:50 IST"
+      "skipped_expired": 0,
+      "total_progs_seen": 27862,
+      "first_show_ist": "2026-12-30 00:00 IST",
+      "last_show_ist": "2026-12-31 06:50 IST"
     },
     {
       "priority": 5,
@@ -71,8 +71,8 @@
       "offset_min": 0,
       "xml_kb": 9895.9,
       "status": "OK",
-      "channels_added": 323,
-      "channels_upgraded": 279,
+      "channels_added": 316,
+      "channels_upgraded": 0,
       "skipped_expired": 0,
       "total_progs_seen": 30199,
       "first_show_ist": "2026-12-30 00:00 IST",
@@ -83,14 +83,14 @@
       "url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
       "final_url": "https://raw.githubusercontent.com/Ashpro0minecraft/Veloz-EPG/refs/heads/main/dishtv.xml.gz",
       "offset_min": 0,
-      "xml_kb": 34691.4,
+      "xml_kb": 34549.1,
       "status": "OK",
-      "channels_added": 1,
+      "channels_added": 67,
       "channels_upgraded": 0,
-      "skipped_expired": 5,
-      "total_progs_seen": 21388,
-      "first_show_ist": "2026-12-29 00:00 IST",
-      "last_show_ist": "2026-12-29 23:59 IST"
+      "skipped_expired": 0,
+      "total_progs_seen": 21411,
+      "first_show_ist": "2026-12-30 00:00 IST",
+      "last_show_ist": "2026-12-30 23:59 IST"
     }
   ]
 }
