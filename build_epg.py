@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-KSP TV Smart Multi-Source EPG Builder v2.7 (Anti-Placeholder + Display-Name Dedup + Live-Upgrade Lock)
+KSP TV Smart Multi-Source EPG Builder v2.7.1 (Anti-Placeholder + Display-Name Dedup + Live-Upgrade Lock)
 - Fetches all EPG XML/XML.GZ URLs from sources.txt (in priority order, top = highest)
 - Fixes generic <title>Movie</title> by automatically using <sub-title> (real movie name!)
 - Fixes @HD / @SD / @4K channel IDs (e.g. SonyMax.in@HD -> SonyMaxHD.in) so HD/4K and SD never mix up
@@ -91,10 +91,11 @@ def is_hd_channel(cid: str, names: list) -> bool:
 
 
 def _norm_key_token(raw: str) -> str:
-    s = (raw or "").strip().lower()
-    s = re.sub(r"^(?:livetv_livetvchannel_|livetv_|ch_|channel_)+", "", s)
+    s = (raw or "").strip().lower().replace("&", "and")
+    s = re.sub(r"@(india|english|asia|hindi|regional|uk|us|international|global|middleeast|sd|hd|fhd|uhd|4k)$", "", s)
+    s = re.sub(r"^(?:livetv_livetvchannel_|runntv_livechannel_|livetv_|ch_|channel_)+", "", s)
     s = re.sub(r"^\d+[\.\s\-:]+", "", s)
-    s = re.sub(r"\.(in|uk|us|pk|bd|ae|tv|com|net|org)$", "", s)
+    s = re.sub(r"\.(in|uk|us|pk|bd|ae|tv|com|net|org|qa|de)$", "", s)
     s = re.sub(r"\bepg\b", "", s)
     s = re.sub(r"\b(hd|fhd|uhd|4k|8k|sd)\b", "", s)
     s = re.sub(r"(hd|fhd|uhd|4k|8k|sd)$", "", s)
@@ -107,6 +108,9 @@ def is_opaque_channel_id(cid: str) -> bool:
     return bool(
         re.match(r"^(?:jtv|ts|tp|tata|airtel|d2h|dish|ch|id|live)?\d+$", s)
         or s.startswith("livetv_")
+        or s.startswith("runntv_")
+        or "_livechannel_" in s
+        or "_livetvchannel_" in s
     )
 
 
@@ -327,7 +331,7 @@ def build_clean_xmltv_gz(final_channels):
     """Generates lightweight, standards-compliant XMLTV (.xml.gz) for server_20.js & any IPTV player."""
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>\n',
-        '<tv generator-info-name="KSP TV EPG v2.7">\n',
+        '<tv generator-info-name="KSP TV EPG v2.7.1">\n',
     ]
     for cid, entry in final_channels.items():
         cid_esc = xml_escape(str(cid), {'"': "&quot;"})
@@ -501,7 +505,7 @@ def main():
 
     status = {
         "schema_v": 2,
-        "builder_version": "2.7",
+        "builder_version": "2.7.1",
         "default_offset_min": OFFSET_MIN,
         "updated_ist": datetime.datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S IST"),
         "channels": len(final_channels),
@@ -514,7 +518,7 @@ def main():
     with open(status_file, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
-    print(f"DONE v2.7! {len(final_channels)} channels | JSON={status['gzip_kb']} KB -> {out_gz} | XMLTV={status['xmltv_gzip_kb']} KB -> {out_xml_gz}")
+    print(f"DONE v2.7.1! {len(final_channels)} channels | JSON={status['gzip_kb']} KB -> {out_gz} | XMLTV={status['xmltv_gzip_kb']} KB -> {out_xml_gz}")
 
 
 if __name__ == "__main__":
