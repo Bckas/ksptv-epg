@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """
-KSP TV Pre-Parsed Mini-EPG Builder v2.6 (GitHub Actions)
+KSP TV Smart Multi-Source EPG Builder v2.7 (Anti-Placeholder + Display-Name Dedup + Live-Upgrade Lock)
+- Fetches all EPG XML/XML.GZ URLs from sources.txt (in priority order, top = highest)
 - Fixes generic <title>Movie</title> by automatically using <sub-title> (real movie name!)
 - Fixes @HD / @SD / @4K channel IDs (e.g. SonyMax.in@HD -> SonyMaxHD.in) so HD/4K and SD never mix up
-- Keeps HD and SD channels strictly separated in lock_key
+- Display-Name Deduplication: matches opaque IDs like jtv476 ("Sony Max HD") with SonyMaxHD.in ("Sony MAX HD")
+  while keeping HD and SD strictly separated in lock_key
+- Anti-Placeholder Quality Upgrade: if a higher-priority source only has dummy titles ("Movie", "Film",
+  or the channel's own name like "Sony MAX1"), a later source with real movie/show titles automatically replaces it!
 - Drops already-expired channels (last_stop <= now_ts) so dead channels never bloat epg_mini.json.gz
 - Smart Live-Upgrade Lock: if a higher-priority source's channel expires within 4h (< now + 4h),
-  a lower-priority source with fresher live data (+1h or more) automatically replaces it
-- Default OFFSET_MIN = 0 (exact broadcast time; optional per-URL "| -150" supported in sources.txt)
-- Logs full IST date/time range (first_show_ist -> last_show_ist) + upgraded/expired stats for EVERY source
+  a lower-priority source with fresher live data (+1h or more) automatically replaces it (without downgrading real titles)
+- Outputs:
+    1) epg_mini.json.gz  (compact 36h JSON for KSP TV Android APK)
+    2) epg_all.xml.gz    (clean 36h XMLTV for server_20.js & any IPTV player)
+    3) epg_status.json   (diagnostics: per-source status, channels added/upgraded, placeholder upgrades, timestamps)
 """
 import calendar
 import datetime
@@ -24,14 +30,10 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape as xml_escape
 
-SSL_CTX = ssl.create_default_context()
-SSL_CTX.check_hostname = False
-SSL_CTX.verify_mode = ssl.CERT_NONE
-
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 HOURS_PAST = 2
 HOURS_FUTURE = 36
-MAX_SHOWS_PER_CH = 96
+MAX_SHOWS_PER_CH = 48
 
 # If an already-added channel has less than 4h of future EPG left, allow a later
 # source to replace it if the later source extends coverage by at least 1h.
@@ -47,6 +49,8 @@ GENERIC_TITLES = {
     "tollywood", "regional movie", "blockbuster", "movie special",
     "special movie", "afternoon movie", "night movie", "morning movie",
     "evening movie", "matinee", "show", "programme", "program",
+    "no information", "to be announced", "tba", "tbd", "unknown",
+    "movie time", "cinema time", "special", "music", "news",
 }
 
 
@@ -86,15 +90,73 @@ def is_hd_channel(cid: str, names: list) -> bool:
     return bool(re.search(r"(\b(hd|fhd|uhd|4k|8k|hd\+)\b|[a-z0-9](hd|4k|uhd|fhd)\b)", cleaned))
 
 
+def _norm_key_token(raw: str) -> str:
+    s = (raw or "").strip().lower()
+    s = re.sub(r"^(?:livetv_livetvchannel_|livetv_|ch_|channel_)+", "", s)
+    s = re.sub(r"^\d+[\.\s\-:]+", "", s)
+    s = re.sub(r"\.(in|uk|us|pk|bd|ae|tv|com|net|org)$", "", s)
+    s = re.sub(r"\bepg\b", "", s)
+    s = re.sub(r"\b(hd|fhd|uhd|4k|8k|sd)\b", "", s)
+    s = re.sub(r"(hd|fhd|uhd|4k|8k|sd)$", "", s)
+    s = re.sub(r"[^a-z0-9]", "", s)
+    return s
+
+
+def is_opaque_channel_id(cid: str) -> bool:
+    s = (cid or "").strip().lower()
+    return bool(
+        re.match(r"^(?:jtv|ts|tp|tata|airtel|d2h|dish|ch|id|live)?\d+$", s)
+        or s.startswith("livetv_")
+    )
+
+
 def lock_key(cid: str, names: list) -> str:
     clean_cid = normalize_at_quality_id(cid)
     hd_tag = "_hd" if is_hd_channel(cid, names) else "_sd"
-    s = clean_cid.lower()
-    s = re.sub(r"^\d+[\.\s\-:]+", "", s)
-    s = re.sub(r"\.(in|uk|us|pk|bd|ae|tv)$", "", s)
-    s = re.sub(r"(hd|fhd|uhd|4k|8k|sd)$", "", s)
-    s = re.sub(r"[^a-z0-9]", "", s)
+    # Prefer normalized display-name when channel ID is opaque (e.g. jtv476 -> "Sony Max HD" -> sonymax_hd)
+    if names and is_opaque_channel_id(clean_cid):
+        dn_key = _norm_key_token(names[0])
+        if len(dn_key) >= 3:
+            return dn_key + hd_tag
+    s = _norm_key_token(clean_cid)
+    if len(s) >= 3:
+        return s + hd_tag
+    if names:
+        dn_key = _norm_key_token(names[0])
+        if dn_key:
+            return dn_key + hd_tag
     return (s + hd_tag) if s else ""
+
+
+def is_dummy_title(title: str, norm_channel_names: set) -> bool:
+    tl = (title or "").lower().strip(" .:-_|")
+    if not tl or tl in GENERIC_TITLES:
+        return True
+    tl_alnum = re.sub(r"[^a-z0-9]", "", tl)
+    if not tl_alnum or tl_alnum in norm_channel_names:
+        return True
+    return False
+
+
+def compute_real_title_score(shows: list, names: list, now_ts: int):
+    """Returns (real_live_12h_count, real_total_count, total_count)."""
+    norm_names = set()
+    for n in (names or []):
+        nk = re.sub(r"[^a-z0-9]", "", (n or "").lower())
+        if nk:
+            norm_names.add(nk)
+            nk_no_epg = re.sub(r"(epg|hd|sd|fhd|uhd|4k)$", "", nk)
+            if nk_no_epg:
+                norm_names.add(nk_no_epg)
+    real_live = 0
+    real_total = 0
+    horizon = now_ts + 12 * 3600
+    for st, sp, title in shows:
+        if not is_dummy_title(title, norm_names):
+            real_total += 1
+            if sp > now_ts and st < horizon:
+                real_live += 1
+    return real_live, real_total, len(shows)
 
 
 def parse_xmltv_ts(raw: str) -> int:
@@ -252,7 +314,8 @@ def parse_source(xml_bytes: bytes, now_ts: int, min_ts: int, max_ts: int, offset
         if re.search(r"@(hd|fhd|uhd|4k)\b", cid, re.I):
             if not any(re.search(r"\b(hd|fhd|uhd|4k)\b", x, re.I) for x in names):
                 names.insert(0, names[0] + " HD")
-        out.append((norm_cid, lock_key(cid, names), last_stop, {"n": names[:6], "p": clean}))
+        real_live, real_total, _ = compute_real_title_score(clean, names, now_ts)
+        out.append((norm_cid, lock_key(cid, names), last_stop, real_live, real_total, {"n": names[:6], "p": clean}))
     return out, diag
 
 
@@ -264,7 +327,7 @@ def build_clean_xmltv_gz(final_channels):
     """Generates lightweight, standards-compliant XMLTV (.xml.gz) for server_20.js & any IPTV player."""
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>\n',
-        '<tv generator-info-name="KSP TV EPG v2.6">\n',
+        '<tv generator-info-name="KSP TV EPG v2.7">\n',
     ]
     for cid, entry in final_channels.items():
         cid_esc = xml_escape(str(cid), {'"': "&quot;"})
@@ -288,6 +351,11 @@ def build_clean_xmltv_gz(final_channels):
     parts.append('</tv>\n')
     raw_xml = "".join(parts).encode("utf-8")
     return raw_xml, gzip.compress(raw_xml, compresslevel=9)
+
+
+SSL_CTX = ssl.create_default_context()
+SSL_CTX.check_hostname = False
+SSL_CTX.verify_mode = ssl.CERT_NONE
 
 
 def main():
@@ -321,8 +389,8 @@ def main():
     fresh_cutoff = now_ts + MIN_LIVE_AHEAD_SEC
 
     final_channels = {}
-    cid_last_stop = {}
-    locked_map = {}  # lk -> (existing_cid, existing_last_stop)
+    cid_meta = {}    # cid -> (last_stop, real_live, real_total)
+    locked_map = {}  # lk -> (existing_cid, last_stop, real_live, real_total)
     source_stats = []
 
     for idx, (url, off_min) in enumerate(sources, start=1):
@@ -336,37 +404,61 @@ def main():
             parsed_list, diag = parse_source(raw, now_ts, min_ts, max_ts, off_min * 60)
             added = 0
             upgraded = 0
-            for norm_cid, lk, last_stop, entry_obj in parsed_list:
+            placeholder_fixed = 0
+            for norm_cid, lk, last_stop, real_live, real_total, entry_obj in parsed_list:
                 existing_cid = None
-                existing_stop = 0
+                ex_stop = 0
+                ex_real_live = 0
+                ex_real_total = 0
                 if norm_cid in final_channels:
                     existing_cid = norm_cid
-                    existing_stop = cid_last_stop.get(norm_cid, 0)
+                    ex_stop, ex_real_live, ex_real_total = cid_meta.get(norm_cid, (0, 0, 0))
                 elif lk and lk in locked_map:
-                    existing_cid, existing_stop = locked_map[lk]
+                    existing_cid, ex_stop, ex_real_live, ex_real_total = locked_map[lk]
 
                 if existing_cid is not None:
-                    # Smart Live-Upgrade: replace expiring (<4h left) channel with fresher (+1h) data
-                    if existing_stop < fresh_cutoff and last_stop >= existing_stop + UPGRADE_GAIN_SEC:
+                    # Rule 1 (Anti-Placeholder Upgrade): replace dummy "Movie" / channel-name schedule with real titles!
+                    is_placeholder_upgrade = (
+                        (ex_real_live == 0 and real_live >= 1)
+                        or (ex_real_total == 0 and real_total >= 1)
+                    )
+                    # Rule 2 (Smart Live-Upgrade): replace expiring (<4h left) channel with fresher (+1h) data,
+                    # but NEVER downgrade a real-title channel to a 0-real-title dummy channel!
+                    is_live_upgrade = (
+                        ex_stop < fresh_cutoff
+                        and last_stop >= ex_stop + UPGRADE_GAIN_SEC
+                        and not (ex_real_live >= 1 and real_live == 0)
+                    )
+                    if is_placeholder_upgrade or is_live_upgrade:
+                        # Preserve useful display-name aliases from the replaced entry
+                        old_entry = final_channels.get(existing_cid)
+                        if old_entry:
+                            merged_names = list(entry_obj.get("n") or [])
+                            for onm in (old_entry.get("n") or []):
+                                if onm and onm not in merged_names and "epg" not in onm.lower():
+                                    merged_names.append(onm)
+                            entry_obj["n"] = merged_names[:6]
                         if existing_cid != norm_cid:
                             final_channels.pop(existing_cid, None)
-                            cid_last_stop.pop(existing_cid, None)
+                            cid_meta.pop(existing_cid, None)
                         final_channels[norm_cid] = entry_obj
-                        cid_last_stop[norm_cid] = last_stop
+                        cid_meta[norm_cid] = (last_stop, real_live, real_total)
                         if lk:
-                            locked_map[lk] = (norm_cid, last_stop)
+                            locked_map[lk] = (norm_cid, last_stop, real_live, real_total)
                         upgraded += 1
+                        if is_placeholder_upgrade:
+                            placeholder_fixed += 1
                     continue
 
                 final_channels[norm_cid] = entry_obj
-                cid_last_stop[norm_cid] = last_stop
+                cid_meta[norm_cid] = (last_stop, real_live, real_total)
                 if lk:
-                    locked_map[lk] = (norm_cid, last_stop)
+                    locked_map[lk] = (norm_cid, last_stop, real_live, real_total)
                 added += 1
 
             print(
                 f"    -> {dl_kb} KB XML | progs={diag['total_progs']} | "
-                f"Added {added} | Upgraded {upgraded} | SkippedExpired {diag['skipped_expired']}"
+                f"Added {added} | Upgraded {upgraded} (PlaceholderFixed {placeholder_fixed}) | SkippedExpired {diag['skipped_expired']}"
             )
             source_stats.append({
                 "priority": idx,
@@ -377,6 +469,7 @@ def main():
                 "status": "OK",
                 "channels_added": added,
                 "channels_upgraded": upgraded,
+                "placeholder_fixed": placeholder_fixed,
                 "skipped_expired": diag["skipped_expired"],
                 "total_progs_seen": diag["total_progs"],
                 "first_show_ist": fmt_ist(diag["min_seen"]),
@@ -391,6 +484,7 @@ def main():
                 "status": f"ERROR: {e}",
                 "channels_added": 0,
                 "channels_upgraded": 0,
+                "placeholder_fixed": 0,
                 "skipped_expired": 0,
             })
 
@@ -407,6 +501,7 @@ def main():
 
     status = {
         "schema_v": 2,
+        "builder_version": "2.7",
         "default_offset_min": OFFSET_MIN,
         "updated_ist": datetime.datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S IST"),
         "channels": len(final_channels),
@@ -419,7 +514,7 @@ def main():
     with open(status_file, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
-    print(f"DONE v2.6! {len(final_channels)} channels | JSON={status['gzip_kb']} KB -> {out_gz} | XMLTV={status['xmltv_gzip_kb']} KB -> {out_xml_gz}")
+    print(f"DONE v2.7! {len(final_channels)} channels | JSON={status['gzip_kb']} KB -> {out_gz} | XMLTV={status['xmltv_gzip_kb']} KB -> {out_xml_gz}")
 
 
 if __name__ == "__main__":
