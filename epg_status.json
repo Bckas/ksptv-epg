@@ -1,12 +1,12 @@
 {
   "schema_v": 2,
   "default_offset_min": 0,
-  "updated_ist": "2026-12-31 15:32:14 IST",
-  "channels": 3100,
-  "raw_json_kb": 6018.6,
-  "gzip_kb": 983.0,
-  "xmltv_raw_kb": 18126.6,
-  "xmltv_gzip_kb": 1188.8,
+  "updated_ist": "2026-12-31 19:31:44 IST",
+  "channels": 2412,
+  "raw_json_kb": 3172.9,
+  "gzip_kb": 542.0,
+  "xmltv_raw_kb": 9839.3,
+  "xmltv_gzip_kb": 670.0,
   "sources": [
     {
       "priority": 1,
@@ -39,16 +39,11 @@
     {
       "priority": 3,
       "url": "https://epg.lat/files/in.xml.gz",
-      "final_url": "https://epg.lat/files/in.xml.gz",
       "offset_min": 0,
-      "xml_kb": 84990.1,
-      "status": "OK",
-      "channels_added": 1031,
+      "status": "ERROR: <urlopen error timed out>",
+      "channels_added": 0,
       "channels_upgraded": 0,
-      "skipped_expired": 0,
-      "total_progs_seen": 136915,
-      "first_show_ist": "2026-12-31 00:00 IST",
-      "last_show_ist": "2027-01-03 23:59 IST"
+      "skipped_expired": 0
     },
     {
       "priority": 4,
@@ -57,9 +52,9 @@
       "offset_min": 0,
       "xml_kb": 16012.1,
       "status": "OK",
-      "channels_added": 370,
+      "channels_added": 637,
       "channels_upgraded": 0,
-      "skipped_expired": 0,
+      "skipped_expired": 1,
       "total_progs_seen": 27974,
       "first_show_ist": "2026-12-31 00:00 IST",
       "last_show_ist": "2027-01-01 06:50 IST"
@@ -71,7 +66,7 @@
       "offset_min": 0,
       "xml_kb": 9805.3,
       "status": "OK",
-      "channels_added": 302,
+      "channels_added": 365,
       "channels_upgraded": 0,
       "skipped_expired": 0,
       "total_progs_seen": 29921,
@@ -85,9 +80,9 @@
       "offset_min": 0,
       "xml_kb": 34330.6,
       "status": "OK",
-      "channels_added": 69,
+      "channels_added": 82,
       "channels_upgraded": 0,
-      "skipped_expired": 1,
+      "skipped_expired": 0,
       "total_progs_seen": 21370,
       "first_show_ist": "2026-12-31 00:00 IST",
       "last_show_ist": "2026-12-31 23:59 IST"
